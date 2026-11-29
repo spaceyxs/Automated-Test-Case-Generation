@@ -5,6 +5,7 @@
  * Learn more about Gradle by exploring our Samples at https://docs.gradle.org/8.14.4/samples
  */
  // AI Use: ChatGPT assisted with Gradle build configuration.
+ // and JUnit 5 setup.
 
 plugins {
     id 'java'
@@ -17,4 +18,12 @@ repositories {
 java {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
+}
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
 }

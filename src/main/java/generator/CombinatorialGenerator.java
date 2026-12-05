@@ -7,9 +7,8 @@ import java.util.ArrayList;
 import java.util.Set;
 import java.util.HashSet;
 
-
 public class CombinatorialGenerator {
-    //ACoC 
+    // ACoC
     public List<List<String>> allCombinations(List<List<String>> parameters) {
 
         List<List<String>> combinations = new ArrayList<>();
@@ -21,7 +20,7 @@ public class CombinatorialGenerator {
         combinations.add(new ArrayList<>());
         for (List<String> paramValues : parameters) {
             if (paramValues == null || paramValues.isEmpty()) {
-                return combinations;
+                return new ArrayList<>(); //edge case
             }
             List<List<String>> newCombinations = new ArrayList<>();
             for (List<String> existing : combinations) {
@@ -30,23 +29,23 @@ public class CombinatorialGenerator {
                     updated.add(value);
                     newCombinations.add(updated);
                 }
-             
+
             }
             combinations = newCombinations;
         }
 
-
         return combinations;
     }
+
     // ECC
     public List<List<String>> eachChoice(List<List<String>> parameters) {
 
         List<List<String>> combinations = new ArrayList<>();
 
         int maxSize = 0;
-        
+
         if (parameters == null || parameters.isEmpty()) {
-                return combinations;
+            return combinations;
         }
         for (List<String> paramValues : parameters) {
             if (paramValues == null || paramValues.isEmpty()) {
@@ -66,6 +65,7 @@ public class CombinatorialGenerator {
 
         return combinations;
     }
+
     // PWC
     public List<List<String>> pairwise(List<List<String>> parameters) {
 
@@ -93,7 +93,7 @@ public class CombinatorialGenerator {
                 }
             }
         }
-        
+
         while (!uncoveredPairs.isEmpty()) {
             List<String> bestCandidate = null;
             int maxCovered = -1;
@@ -108,13 +108,12 @@ public class CombinatorialGenerator {
                         }
                     }
                 }
-            
+
                 if (coveredCount > maxCovered) {
                     maxCovered = coveredCount;
                     bestCandidate = candidate;
                 }
             }
-        
 
             if (bestCandidate == null || maxCovered <= 0) {
                 break;
@@ -131,15 +130,17 @@ public class CombinatorialGenerator {
         }
         return combinations;
     }
+
     // BCC
     public List<List<String>> baseChoice(List<List<String>> parameters, List<String> baseValues) {
-        
+
         List<List<String>> combinations = new ArrayList<>();
-        if (parameters == null || parameters.isEmpty() || baseValues == null || baseValues.size() != parameters.size()) {
+        if (parameters == null || parameters.isEmpty() || baseValues == null
+                || baseValues.size() != parameters.size()) {
             return combinations;
         }
 
-        for(List<String> paramValues : parameters) {
+        for (List<String> paramValues : parameters) {
             if (paramValues == null || paramValues.isEmpty()) {
                 return combinations;
             }
@@ -155,6 +156,90 @@ public class CombinatorialGenerator {
                     variation.set(i, value);
                     combinations.add(variation);
                 }
+            }
+        }
+
+        return combinations;
+    }
+
+    private void generateIndexCombinations(int numParams, int t, int start, List<Integer> current,
+            List<List<Integer>> result) {
+        // Base case
+        if (current.size() == t) {
+            result.add(new ArrayList<>(current));
+            return;
+        }
+
+        // Recursive calls
+        for (int i = start; i < numParams; i++) {
+            current.add(i);
+            generateIndexCombinations(numParams, t, i + 1, current, result);
+            current.remove(current.size() - 1);
+        }
+    }
+    // T-wise (High-order)
+    public List<List<String>> tWise(List<List<String>> parameters, int t) {
+        List<List<String>> combinations = new ArrayList<>();
+
+        if (parameters == null || parameters.isEmpty() || t <= 0 || t > parameters.size()) {
+            return combinations;
+        }
+        for (List<String> paramValues : parameters) {
+            if (paramValues == null || paramValues.isEmpty()) {
+                return combinations;
+            }
+        }
+
+        List<List<Integer>> indexCombinations = new ArrayList<>();
+        generateIndexCombinations(parameters.size(), t, 0, new ArrayList<>(), indexCombinations);
+
+        List<List<String>> candidates = allCombinations(parameters);
+
+        Set<String> uncoveredInteractions = new HashSet<>();
+        for (List<String> candidate : candidates) {
+            for (List<Integer> indices : indexCombinations) {
+                String interaction = "";
+                for (int index : indices) {
+                    interaction += index + ":" + candidate.get(index) + "|";
+                }
+                uncoveredInteractions.add(interaction);
+            }
+        }
+
+        while (!uncoveredInteractions.isEmpty()) {
+            List<String> bestCandidate = null;
+            int maxCovered = 0;
+
+            for (List<String> candidate : candidates) {
+                int coveredCount = 0;
+                for (List<Integer> indices : indexCombinations) {
+                    String interaction = "";
+                    for (int index : indices) {
+                        interaction += index + ":" + candidate.get(index) + "|";
+                    }
+
+                    if (uncoveredInteractions.contains(interaction)) {
+                        coveredCount++;
+                    }
+                }
+                if (coveredCount > maxCovered) {
+                    maxCovered = coveredCount;
+                    bestCandidate = candidate;
+                }
+            }
+
+            if (bestCandidate == null) {
+                break;
+            }
+
+            combinations.add(bestCandidate);
+
+            for (List<Integer> indices : indexCombinations) {
+                String interaction = "";
+                for (int index : indices) {
+                    interaction += index + ":" + bestCandidate.get(index) + "|";
+                }
+                uncoveredInteractions.remove(interaction);
             }
         }
 

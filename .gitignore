@@ -3,4 +3,9 @@
 
 # Ignore Gradle build output directory
 build
-# AI Use: ChatGPT provided Gradle project setup guidance.
+
+# Ignore Java extension build output directory
+bin/
+
+# AI Use: ChatGPT provided Gradle project setup guidance
+# and .gitignore configuration assistance.

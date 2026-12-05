@@ -33,6 +33,35 @@ public class CombinatorialGenerator {
             combinations = newCombinations;
         }
 
+
+        return combinations;
+    }
+    // ECC
+    public List<List<String>> eachChoice(List<List<String>> parameters) {
+
+        List<List<String>> combinations = new ArrayList<>();
+
+        int maxSize = 0;
+        
+        if (parameters == null || parameters.isEmpty()) {
+                return combinations;
+        }
+        for (List<String> paramValues : parameters) {
+            if (paramValues == null || paramValues.isEmpty()) {
+                return combinations;
+            }
+            maxSize = Math.max(maxSize, paramValues.size());
+        }
+        for (int i = 0; i < maxSize; i++) {
+            List<String> combination = new ArrayList<>();
+            for (List<String> param : parameters) {
+                if (!param.isEmpty()) {
+                    combination.add(param.get(i % param.size()));
+                }
+            }
+            combinations.add(combination);
+        }
+
         return combinations;
     }
 }

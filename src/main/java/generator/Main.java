@@ -34,10 +34,12 @@ public class Main {
         }
 
         
+        
         List<List<String>> dateParams = List.of(
             List.of("2024-02-29", "2023-02-28", "invalid"), 
             List.of("DD/MM/YYYY", "MM-DD-YYYY")            
         );
+
         List<List<String>> dateTests = generator.allCombinations(dateParams);
         DateFormatConverter converter = new DateFormatConverter();
         for(List<String> combination : dateTests) {
@@ -50,6 +52,21 @@ public class Main {
             }
 
         }
+
+        //ECC
+        List<List<String>> quadraticTests1 = generator.eachChoice(quadraticParams);
+        System.out.println("\n--- Quad ECC ---");
+
+        for (List<String> combination : quadraticTests1) {
+            System.out.println(combination);
+        }
+        List<List<String>> dateTests1 = generator.eachChoice(dateParams);
+        System.out.println("\n--- Date ECC ---");
+        for (List<String> combination : dateTests1) {
+            System.out.println(combination);
+        }
+
+
 
     }
 }

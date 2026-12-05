@@ -131,4 +131,33 @@ public class CombinatorialGenerator {
         }
         return combinations;
     }
+    // BCC
+    public List<List<String>> baseChoice(List<List<String>> parameters, List<String> baseValues) {
+        
+        List<List<String>> combinations = new ArrayList<>();
+        if (parameters == null || parameters.isEmpty() || baseValues == null || baseValues.size() != parameters.size()) {
+            return combinations;
+        }
+
+        for(List<String> paramValues : parameters) {
+            if (paramValues == null || paramValues.isEmpty()) {
+                return combinations;
+            }
+        }
+        combinations.add(new ArrayList<>(baseValues));
+
+        for (int i = 0; i < parameters.size(); i++) {
+            String baseValue = baseValues.get(i);
+            List<String> paramValues = parameters.get(i);
+            for (String value : paramValues) {
+                if (!value.equals(baseValue)) {
+                    List<String> variation = new ArrayList<>(baseValues);
+                    variation.set(i, value);
+                    combinations.add(variation);
+                }
+            }
+        }
+
+        return combinations;
+    }
 }

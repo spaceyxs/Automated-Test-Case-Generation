@@ -36,7 +36,7 @@ public class Main {
         
         
         List<List<String>> dateParams = List.of(
-            List.of("2024-02-29", "2023-02-28", "invalid"), 
+            List.of("2024-02-29", "2023-02-28", "2002-10-23", "invalid"), 
             List.of("DD/MM/YYYY", "MM-DD-YYYY")            
         );
 
@@ -78,6 +78,18 @@ public class Main {
         System.out.println("\n--- Date PWC ---");
 
         for (List<String> combination : dateTests2) {
+            System.out.println(combination);
+        }
+
+        // BCC
+        List<List<String>> quadraticTests3 = generator.baseChoice(quadraticParams, List.of("1", "2", "-1"));
+        System.out.println("\n--- Quad BCC ---");
+        for (List<String> combination : quadraticTests3) {
+            System.out.println(combination);
+        }
+        List<List<String>> dateTests3 = generator.baseChoice(dateParams, List.of("2002-10-23", "DD/MM/YYYY"));
+        System.out.println("\n--- Date BCC ---");
+        for (List<String> combination : dateTests3) {
             System.out.println(combination);
         }
 

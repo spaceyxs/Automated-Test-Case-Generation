@@ -4,6 +4,8 @@ package generator;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
 
 
 public class CombinatorialGenerator {
@@ -62,6 +64,71 @@ public class CombinatorialGenerator {
             combinations.add(combination);
         }
 
+        return combinations;
+    }
+    // PWC
+    public List<List<String>> pairwise(List<List<String>> parameters) {
+
+        List<List<String>> combinations = new ArrayList<>();
+        if (parameters == null || parameters.isEmpty()) {
+            return combinations;
+        }
+
+        List<List<String>> candidates = allCombinations(parameters);
+        if (candidates.isEmpty()) {
+            return combinations;
+        }
+        if (parameters.size() == 1) {
+            return candidates;
+        }
+
+        Set<String> uncoveredPairs = new HashSet<>();
+        int numParams = parameters.size();
+        for (int i = 0; i < numParams; i++) {
+            for (int j = i + 1; j < numParams; j++) {
+                for (String val1 : parameters.get(i)) {
+                    for (String val2 : parameters.get(j)) {
+                        uncoveredPairs.add(i + ":" + val1 + "|" + j + ":" + val2);
+                    }
+                }
+            }
+        }
+        
+        while (!uncoveredPairs.isEmpty()) {
+            List<String> bestCandidate = null;
+            int maxCovered = -1;
+
+            for (List<String> candidate : candidates) {
+                int coveredCount = 0;
+                for (int i = 0; i < numParams; i++) {
+                    for (int j = i + 1; j < numParams; j++) {
+                        String pair = i + ":" + candidate.get(i) + "|" + j + ":" + candidate.get(j);
+                        if (uncoveredPairs.contains(pair)) {
+                            coveredCount++;
+                        }
+                    }
+                }
+            
+                if (coveredCount > maxCovered) {
+                    maxCovered = coveredCount;
+                    bestCandidate = candidate;
+                }
+            }
+        
+
+            if (bestCandidate == null || maxCovered <= 0) {
+                break;
+            }
+
+            combinations.add(bestCandidate);
+
+            for (int i = 0; i < numParams; i++) {
+                for (int j = i + 1; j < numParams; j++) {
+                    String pair = i + ":" + bestCandidate.get(i) + "|" + j + ":" + bestCandidate.get(j);
+                    uncoveredPairs.remove(pair);
+                }
+            }
+        }
         return combinations;
     }
 }

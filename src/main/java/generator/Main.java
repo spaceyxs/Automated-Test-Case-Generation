@@ -66,7 +66,20 @@ public class Main {
             System.out.println(combination);
         }
 
+        //PWC
+        List<List<String>> quadraticTests2 = generator.pairwise(quadraticParams);
+        System.out.println("\n--- Quad PWC ---");
 
+        for (List<String> combination : quadraticTests2) {
+            System.out.println(combination);
+        }
+
+        List<List<String>> dateTests2 = generator.pairwise(dateParams);
+        System.out.println("\n--- Date PWC ---");
+
+        for (List<String> combination : dateTests2) {
+            System.out.println(combination);
+        }
 
     }
 }

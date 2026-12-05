@@ -1,0 +1,114 @@
+package combinatorial;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import quadratic.QuadraticEquationSolver.Complex;
+
+import java.util.List;
+
+import generator.CombinatorialGenerator;
+import quadratic.QuadraticEquationSolver;
+
+public class QuadraticCombinatorialTest {
+
+    // Shared objects
+    private CombinatorialGenerator generator;
+    private QuadraticEquationSolver solver;
+    private List<List<String>> quadraticParams;
+
+    @BeforeEach
+    void setUp() {
+        generator = new CombinatorialGenerator();
+        solver = new QuadraticEquationSolver();
+        quadraticParams = List.of(
+            List.of("-1", "0", "1"),
+            List.of("-2", "0", "2"),
+            List.of("-1", "0", "1")
+        );
+    }
+
+    // Helper method
+    private void verifyTests(List<List<String>> tests) {
+        for (List<String> combo : tests) {
+            double a = Double.parseDouble(combo.get(0));
+            double b = Double.parseDouble(combo.get(1));
+            double c = Double.parseDouble(combo.get(2));
+
+            if (a == 0 && b == 0 && c == 0) {
+                assertThrows(IllegalArgumentException.class, () -> solver.solve(a, b, c));
+            } else if (a == 0 && b == 0) {
+                Complex[] roots = solver.solve(a, b, c);
+                assertEquals(0, roots.length);
+            } else if (a == 0) {
+                Complex[] roots = solver.solve(a, b, c);
+                assertEquals(1, roots.length);
+                assertEquals(0.0, roots[0].getImaginary(), 1e-9);
+            } else {
+                double discriminant = b * b - 4 * a * c;
+                Complex[] roots = solver.solve(a, b, c);
+                if (discriminant > 0) {
+                    assertEquals(2, roots.length);
+                    assertEquals(0.0, roots[0].getImaginary(), 1e-9);
+                    assertEquals(0.0, roots[1].getImaginary(), 1e-9);
+                } else if (discriminant == 0) {
+                    assertEquals(1, roots.length);
+                    assertEquals(0.0, roots[0].getImaginary(), 1e-9);
+                } else {
+                    assertEquals(2, roots.length);
+                    assertTrue(roots[0].getImaginary() != 0 && roots[1].getImaginary() != 0);
+                }
+            }
+        }
+    }
+
+    @Test
+    void testACoC() {
+        List<List<String>> tests = generator.allCombinations(quadraticParams);
+        assertEquals(27, tests.size());
+        verifyTests(tests);
+    }
+
+    @Test
+    void testECC() {
+        List<List<String>> tests = generator.eachChoice(quadraticParams);
+        assertEquals(3, tests.size());
+        verifyTests(tests);
+    }
+
+    @Test
+    void testPWC() {
+        List<List<String>> tests = generator.pairwise(quadraticParams);
+        assertTrue(tests.size() > 0 && tests.size() < 27);
+        verifyTests(tests);
+    }
+
+    @Test
+    void testBCC() {
+        List<List<String>> tests = generator.baseChoice(quadraticParams, List.of("1", "2", "-1"));
+        assertEquals(7, tests.size());
+        verifyTests(tests);
+    }
+
+    @Test
+    void testTWise3() {
+        List<List<String>> tests = generator.tWise(quadraticParams, 3);
+        assertEquals(27, tests.size());
+        verifyTests(tests);
+    }
+
+    // Extra boundary & edge cases
+    @Test
+    void testLargeCoefficients() {
+        Complex[] roots = solver.solve(1000.0, -3000.0, 2000.0);
+        assertEquals(2, roots.length);
+    }
+
+    @Test
+    void testDecimalCoefficients() {
+        Complex[] roots = solver.solve(0.5, -1.5, 1.0);
+        assertEquals(2, roots.length);
+    }
+}

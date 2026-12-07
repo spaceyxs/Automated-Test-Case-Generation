@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CombinatorialGenerator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Automated-Test-Case-Generation</a> &gt; <a href="index.source.html" class="el_package">generator</a> &gt; <span class="el_source">CombinatorialGenerator.java</span></div><h1>CombinatorialGenerator.java</h1><pre class="source lang-java linenums">// AI Use: ChatGPT used for concept explanations and compilation error fixes.
+
+package generator;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
+
+<span class="nc" id="L10">public class CombinatorialGenerator {</span>
+    // ACoC
+    public List&lt;List&lt;String&gt;&gt; allCombinations(List&lt;List&lt;String&gt;&gt; parameters) {
+
+<span class="nc" id="L14">        List&lt;List&lt;String&gt;&gt; combinations = new ArrayList&lt;&gt;();</span>
+
+<span class="nc bnc" id="L16" title="All 4 branches missed.">        if (parameters == null || parameters.isEmpty()) {</span>
+<span class="nc" id="L17">            return combinations;</span>
+        }
+
+<span class="nc" id="L20">        combinations.add(new ArrayList&lt;&gt;());</span>
+<span class="nc bnc" id="L21" title="All 2 branches missed.">        for (List&lt;String&gt; paramValues : parameters) {</span>
+<span class="nc bnc" id="L22" title="All 4 branches missed.">            if (paramValues == null || paramValues.isEmpty()) {</span>
+<span class="nc" id="L23">                return new ArrayList&lt;&gt;(); //edge case</span>
+            }
+<span class="nc" id="L25">            List&lt;List&lt;String&gt;&gt; newCombinations = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L26" title="All 2 branches missed.">            for (List&lt;String&gt; existing : combinations) {</span>
+<span class="nc bnc" id="L27" title="All 2 branches missed.">                for (String value : paramValues) {</span>
+<span class="nc" id="L28">                    List&lt;String&gt; updated = new ArrayList&lt;&gt;(existing);</span>
+<span class="nc" id="L29">                    updated.add(value);</span>
+<span class="nc" id="L30">                    newCombinations.add(updated);</span>
+<span class="nc" id="L31">                }</span>
+
+<span class="nc" id="L33">            }</span>
+<span class="nc" id="L34">            combinations = newCombinations;</span>
+<span class="nc" id="L35">        }</span>
+
+<span class="nc" id="L37">        return combinations;</span>
+    }
+
+    // ECC
+    public List&lt;List&lt;String&gt;&gt; eachChoice(List&lt;List&lt;String&gt;&gt; parameters) {
+
+<span class="nc" id="L43">        List&lt;List&lt;String&gt;&gt; combinations = new ArrayList&lt;&gt;();</span>
+
+<span class="nc" id="L45">        int maxSize = 0;</span>
+
+<span class="nc bnc" id="L47" title="All 4 branches missed.">        if (parameters == null || parameters.isEmpty()) {</span>
+<span class="nc" id="L48">            return combinations;</span>
+        }
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        for (List&lt;String&gt; paramValues : parameters) {</span>
+<span class="nc bnc" id="L51" title="All 4 branches missed.">            if (paramValues == null || paramValues.isEmpty()) {</span>
+<span class="nc" id="L52">                return combinations;</span>
+            }
+<span class="nc" id="L54">            maxSize = Math.max(maxSize, paramValues.size());</span>
+<span class="nc" id="L55">        }</span>
+<span class="nc bnc" id="L56" title="All 2 branches missed.">        for (int i = 0; i &lt; maxSize; i++) {</span>
+<span class="nc" id="L57">            List&lt;String&gt; combination = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">            for (List&lt;String&gt; param : parameters) {</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">                if (!param.isEmpty()) {</span>
+<span class="nc" id="L60">                    combination.add(param.get(i % param.size()));</span>
+                }
+<span class="nc" id="L62">            }</span>
+<span class="nc" id="L63">            combinations.add(combination);</span>
+        }
+
+<span class="nc" id="L66">        return combinations;</span>
+    }
+
+    // PWC
+    public List&lt;List&lt;String&gt;&gt; pairwise(List&lt;List&lt;String&gt;&gt; parameters) {
+
+<span class="nc" id="L72">        List&lt;List&lt;String&gt;&gt; combinations = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L73" title="All 4 branches missed.">        if (parameters == null || parameters.isEmpty()) {</span>
+<span class="nc" id="L74">            return combinations;</span>
+        }
+
+<span class="nc" id="L77">        List&lt;List&lt;String&gt;&gt; candidates = allCombinations(parameters);</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">        if (candidates.isEmpty()) {</span>
+<span class="nc" id="L79">            return combinations;</span>
+        }
+<span class="nc bnc" id="L81" title="All 2 branches missed.">        if (parameters.size() == 1) {</span>
+<span class="nc" id="L82">            return candidates;</span>
+        }
+
+<span class="nc" id="L85">        Set&lt;String&gt; uncoveredPairs = new HashSet&lt;&gt;();</span>
+<span class="nc" id="L86">        int numParams = parameters.size();</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">        for (int i = 0; i &lt; numParams; i++) {</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">            for (int j = i + 1; j &lt; numParams; j++) {</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">                for (String val1 : parameters.get(i)) {</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">                    for (String val2 : parameters.get(j)) {</span>
+<span class="nc" id="L91">                        uncoveredPairs.add(i + &quot;:&quot; + val1 + &quot;|&quot; + j + &quot;:&quot; + val2);</span>
+<span class="nc" id="L92">                    }</span>
+<span class="nc" id="L93">                }</span>
+            }
+        }
+
+<span class="nc bnc" id="L97" title="All 2 branches missed.">        while (!uncoveredPairs.isEmpty()) {</span>
+<span class="nc" id="L98">            List&lt;String&gt; bestCandidate = null;</span>
+<span class="nc" id="L99">            int maxCovered = -1;</span>
+
+<span class="nc bnc" id="L101" title="All 2 branches missed.">            for (List&lt;String&gt; candidate : candidates) {</span>
+<span class="nc" id="L102">                int coveredCount = 0;</span>
+<span class="nc bnc" id="L103" title="All 2 branches missed.">                for (int i = 0; i &lt; numParams; i++) {</span>
+<span class="nc bnc" id="L104" title="All 2 branches missed.">                    for (int j = i + 1; j &lt; numParams; j++) {</span>
+<span class="nc" id="L105">                        String pair = i + &quot;:&quot; + candidate.get(i) + &quot;|&quot; + j + &quot;:&quot; + candidate.get(j);</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">                        if (uncoveredPairs.contains(pair)) {</span>
+<span class="nc" id="L107">                            coveredCount++;</span>
+                        }
+                    }
+                }
+
+<span class="nc bnc" id="L112" title="All 2 branches missed.">                if (coveredCount &gt; maxCovered) {</span>
+<span class="nc" id="L113">                    maxCovered = coveredCount;</span>
+<span class="nc" id="L114">                    bestCandidate = candidate;</span>
+                }
+<span class="nc" id="L116">            }</span>
+
+<span class="nc bnc" id="L118" title="All 4 branches missed.">            if (bestCandidate == null || maxCovered &lt;= 0) {</span>
+<span class="nc" id="L119">                break;</span>
+            }
+
+<span class="nc" id="L122">            combinations.add(bestCandidate);</span>
+
+<span class="nc bnc" id="L124" title="All 2 branches missed.">            for (int i = 0; i &lt; numParams; i++) {</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">                for (int j = i + 1; j &lt; numParams; j++) {</span>
+<span class="nc" id="L126">                    String pair = i + &quot;:&quot; + bestCandidate.get(i) + &quot;|&quot; + j + &quot;:&quot; + bestCandidate.get(j);</span>
+<span class="nc" id="L127">                    uncoveredPairs.remove(pair);</span>
+                }
+            }
+<span class="nc" id="L130">        }</span>
+<span class="nc" id="L131">        return combinations;</span>
+    }
+
+    // BCC
+    public List&lt;List&lt;String&gt;&gt; baseChoice(List&lt;List&lt;String&gt;&gt; parameters, List&lt;String&gt; baseValues) {
+
+<span class="nc" id="L137">        List&lt;List&lt;String&gt;&gt; combinations = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L138" title="All 6 branches missed.">        if (parameters == null || parameters.isEmpty() || baseValues == null</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">                || baseValues.size() != parameters.size()) {</span>
+<span class="nc" id="L140">            return combinations;</span>
+        }
+
+<span class="nc bnc" id="L143" title="All 2 branches missed.">        for (List&lt;String&gt; paramValues : parameters) {</span>
+<span class="nc bnc" id="L144" title="All 4 branches missed.">            if (paramValues == null || paramValues.isEmpty()) {</span>
+<span class="nc" id="L145">                return combinations;</span>
+            }
+<span class="nc" id="L147">        }</span>
+<span class="nc" id="L148">        combinations.add(new ArrayList&lt;&gt;(baseValues));</span>
+
+<span class="nc bnc" id="L150" title="All 2 branches missed.">        for (int i = 0; i &lt; parameters.size(); i++) {</span>
+<span class="nc" id="L151">            String baseValue = baseValues.get(i);</span>
+<span class="nc" id="L152">            List&lt;String&gt; paramValues = parameters.get(i);</span>
+<span class="nc bnc" id="L153" title="All 2 branches missed.">            for (String value : paramValues) {</span>
+<span class="nc bnc" id="L154" title="All 2 branches missed.">                if (!value.equals(baseValue)) {</span>
+<span class="nc" id="L155">                    List&lt;String&gt; variation = new ArrayList&lt;&gt;(baseValues);</span>
+<span class="nc" id="L156">                    variation.set(i, value);</span>
+<span class="nc" id="L157">                    combinations.add(variation);</span>
+                }
+<span class="nc" id="L159">            }</span>
+        }
+
+<span class="nc" id="L162">        return combinations;</span>
+    }
+
+    private void generateIndexCombinations(int numParams, int t, int start, List&lt;Integer&gt; current,
+            List&lt;List&lt;Integer&gt;&gt; result) {
+        // Base case
+<span class="nc bnc" id="L168" title="All 2 branches missed.">        if (current.size() == t) {</span>
+<span class="nc" id="L169">            result.add(new ArrayList&lt;&gt;(current));</span>
+<span class="nc" id="L170">            return;</span>
+        }
+
+        // Recursive calls
+<span class="nc bnc" id="L174" title="All 2 branches missed.">        for (int i = start; i &lt; numParams; i++) {</span>
+<span class="nc" id="L175">            current.add(i);</span>
+<span class="nc" id="L176">            generateIndexCombinations(numParams, t, i + 1, current, result);</span>
+<span class="nc" id="L177">            current.remove(current.size() - 1);</span>
+        }
+<span class="nc" id="L179">    }</span>
+    // T-wise (High-order)
+    public List&lt;List&lt;String&gt;&gt; tWise(List&lt;List&lt;String&gt;&gt; parameters, int t) {
+<span class="nc" id="L182">        List&lt;List&lt;String&gt;&gt; combinations = new ArrayList&lt;&gt;();</span>
+
+<span class="nc bnc" id="L184" title="All 8 branches missed.">        if (parameters == null || parameters.isEmpty() || t &lt;= 0 || t &gt; parameters.size()) {</span>
+<span class="nc" id="L185">            return combinations;</span>
+        }
+<span class="nc bnc" id="L187" title="All 2 branches missed.">        for (List&lt;String&gt; paramValues : parameters) {</span>
+<span class="nc bnc" id="L188" title="All 4 branches missed.">            if (paramValues == null || paramValues.isEmpty()) {</span>
+<span class="nc" id="L189">                return combinations;</span>
+            }
+<span class="nc" id="L191">        }</span>
+
+<span class="nc" id="L193">        List&lt;List&lt;Integer&gt;&gt; indexCombinations = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L194">        generateIndexCombinations(parameters.size(), t, 0, new ArrayList&lt;&gt;(), indexCombinations);</span>
+
+<span class="nc" id="L196">        List&lt;List&lt;String&gt;&gt; candidates = allCombinations(parameters);</span>
+
+<span class="nc" id="L198">        Set&lt;String&gt; uncoveredInteractions = new HashSet&lt;&gt;();</span>
+<span class="nc bnc" id="L199" title="All 2 branches missed.">        for (List&lt;String&gt; candidate : candidates) {</span>
+<span class="nc bnc" id="L200" title="All 2 branches missed.">            for (List&lt;Integer&gt; indices : indexCombinations) {</span>
+<span class="nc" id="L201">                String interaction = &quot;&quot;;</span>
+<span class="nc bnc" id="L202" title="All 2 branches missed.">                for (int index : indices) {</span>
+<span class="nc" id="L203">                    interaction += index + &quot;:&quot; + candidate.get(index) + &quot;|&quot;;</span>
+<span class="nc" id="L204">                }</span>
+<span class="nc" id="L205">                uncoveredInteractions.add(interaction);</span>
+<span class="nc" id="L206">            }</span>
+<span class="nc" id="L207">        }</span>
+
+<span class="nc bnc" id="L209" title="All 2 branches missed.">        while (!uncoveredInteractions.isEmpty()) {</span>
+<span class="nc" id="L210">            List&lt;String&gt; bestCandidate = null;</span>
+<span class="nc" id="L211">            int maxCovered = 0;</span>
+
+<span class="nc bnc" id="L213" title="All 2 branches missed.">            for (List&lt;String&gt; candidate : candidates) {</span>
+<span class="nc" id="L214">                int coveredCount = 0;</span>
+<span class="nc bnc" id="L215" title="All 2 branches missed.">                for (List&lt;Integer&gt; indices : indexCombinations) {</span>
+<span class="nc" id="L216">                    String interaction = &quot;&quot;;</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">                    for (int index : indices) {</span>
+<span class="nc" id="L218">                        interaction += index + &quot;:&quot; + candidate.get(index) + &quot;|&quot;;</span>
+<span class="nc" id="L219">                    }</span>
+
+<span class="nc bnc" id="L221" title="All 2 branches missed.">                    if (uncoveredInteractions.contains(interaction)) {</span>
+<span class="nc" id="L222">                        coveredCount++;</span>
+                    }
+<span class="nc" id="L224">                }</span>
+<span class="nc bnc" id="L225" title="All 2 branches missed.">                if (coveredCount &gt; maxCovered) {</span>
+<span class="nc" id="L226">                    maxCovered = coveredCount;</span>
+<span class="nc" id="L227">                    bestCandidate = candidate;</span>
+                }
+<span class="nc" id="L229">            }</span>
+
+<span class="nc bnc" id="L231" title="All 2 branches missed.">            if (bestCandidate == null) {</span>
+<span class="nc" id="L232">                break;</span>
+            }
+
+<span class="nc" id="L235">            combinations.add(bestCandidate);</span>
+
+<span class="nc bnc" id="L237" title="All 2 branches missed.">            for (List&lt;Integer&gt; indices : indexCombinations) {</span>
+<span class="nc" id="L238">                String interaction = &quot;&quot;;</span>
+<span class="nc bnc" id="L239" title="All 2 branches missed.">                for (int index : indices) {</span>
+<span class="nc" id="L240">                    interaction += index + &quot;:&quot; + bestCandidate.get(index) + &quot;|&quot;;</span>
+<span class="nc" id="L241">                }</span>
+<span class="nc" id="L242">                uncoveredInteractions.remove(interaction);</span>
+<span class="nc" id="L243">            }</span>
+<span class="nc" id="L244">        }</span>
+
+<span class="nc" id="L246">        return combinations;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

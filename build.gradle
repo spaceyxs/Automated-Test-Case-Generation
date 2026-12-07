@@ -4,11 +4,12 @@
  * This is a general purpose Gradle build.
  * Learn more about Gradle by exploring our Samples at https://docs.gradle.org/8.14.4/samples
  */
- // AI Use: ChatGPT assisted with Gradle build configuration.
- // and JUnit 5 setup.
+ // AI Use: ChatGPT assisted with Gradle build configuration,
+ // JUnit 5 and JaCoCo setup.
 
 plugins {
     id 'java'
+    id 'jacoco'
 }
 
 repositories {
@@ -26,4 +27,18 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+jacoco {
+    toolVersion = '0.8.13'
+}
+
+jacocoTestReport {
+    dependsOn test
+
+    reports {
+        html.required = true
+        xml.required = true
+        csv.required = true
+    }
 }

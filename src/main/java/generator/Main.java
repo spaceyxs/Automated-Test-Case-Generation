@@ -41,10 +41,10 @@ public class Main {
         }
 
         List<List<String>> dateParams = List.of(
-                List.of("2024", "2023", "abcd"),
-                List.of("02", "04", "13"),
-                List.of("29", "30", "31"),
-                List.of("-", "/"));
+                List.of("1000", "2023", "2024", "2099", "abcd"), // normal, leap, invalid
+                List.of("00", "01", "02", "04", "13"), // lower invalid, 31-day, February, 30-day, upper invalid
+                List.of("00", "01", "29", "30", "31"), // lower invalid, lower valid, leap bound, 30 day bound, 31d
+                List.of("-", "/")); // valid, invalid
 
         List<List<String>> dateTests = generator.allCombinations(dateParams);
         DateFormatConverter converter = new DateFormatConverter();
@@ -120,7 +120,7 @@ public class Main {
 
         // Category Partition Testing
         CategoryPartitionGenerator cpGenerator = new CategoryPartitionGenerator();
-
+        // Quadratic Category-Partition Testing
         List<Category> quadraticCategories = List.of(
                 new Category("Coefficient a", List.of(
                         new Choice("a == 0", Set.of("aZero"), Set.of(), false, false),
@@ -151,5 +151,44 @@ public class Main {
             System.out.println("TF" + frameNum + ": " + choiceNames);
             frameNum++;
         }
+
+        // Date Category-Partition Testing
+        // Date Category-Partition Testing
+        List<Category> dateCategories = List.of(
+                new Category("Input Format", List.of(
+                        new Choice("null", Set.of(), Set.of(), true, false),
+                        new Choice("Empty string", Set.of(), Set.of(), true, false),
+                        new Choice("Invalid format", Set.of(), Set.of(), true, false),
+                        new Choice("Valid format (YYYY-MM-DD)", Set.of("ValidFormat"), Set.of(), false, false))),
+                new Category("Month Type", List.of(
+                        new Choice("Invalid month (< 01 or > 12)", Set.of(), Set.of("ValidFormat"), true, false),
+                        new Choice("31-day month", Set.of("Month31"), Set.of("ValidFormat"), false, false),
+                        new Choice("30-day month", Set.of("Month30"), Set.of("ValidFormat"), false, false),
+                        new Choice("February", Set.of("Feb"), Set.of("ValidFormat"), false, false))),
+                new Category("Year Type", List.of(
+                        new Choice("Leap year", Set.of("LeapYear"), Set.of("Feb"), false, false),
+                        new Choice("Non-leap year", Set.of("NonLeapYear"), Set.of("Feb"), false, false))),
+                new Category("Day Value", List.of(
+                        new Choice("Day < 01", Set.of(), Set.of("ValidFormat"), true, false),
+                        new Choice("01 <= Day <= 28", Set.of(), Set.of("ValidFormat"), false, false),
+                        new Choice("Day == 29", Set.of(), Set.of("ValidFormat"), false, false),
+                        new Choice("Day == 30", Set.of(), Set.of("ValidFormat"), false, false),
+                        new Choice("Day == 31", Set.of(), Set.of("ValidFormat"), false, false),
+                        new Choice("Day > 31", Set.of(), Set.of("ValidFormat"), true, false))));
+
+        List<TestFrame> dateFrames = cpGenerator.generateFrames(dateCategories);
+
+        System.out.println("\nDate Test Frames (" + dateFrames.size() + "):");
+
+        frameNum = 1;
+        for (TestFrame frame : dateFrames) {
+            List<String> choiceNames = new ArrayList<>();
+            for (Choice c : frame.getSelectedChoices()) {
+                choiceNames.add(c.getName());
+            }
+            System.out.println("TF" + frameNum + ": " + choiceNames);
+            frameNum++;
+        }
     }
+
 }

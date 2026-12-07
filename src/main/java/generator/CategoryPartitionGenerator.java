@@ -86,6 +86,7 @@ public class CategoryPartitionGenerator {
         }
     }
 
+    // ACoC with Category Partitioning (Error and Single Choice Handling)
     private boolean satisfiesConstraints(Choice choice, Set<String> activeProperties) {
         return activeProperties.containsAll(choice.getRequiredProperties());
     }
@@ -94,6 +95,8 @@ public class CategoryPartitionGenerator {
         List<TestFrame> finalFrames = new ArrayList<>();
         List<List<Choice>> combinations = new ArrayList<>();
         combinations.add(new ArrayList<>());
+
+        Set<Choice> emittedSpecialChoices = new HashSet<>();
 
         for (Category category : categories) {
             List<List<Choice>> nextCombinations = new ArrayList<>();
@@ -105,12 +108,16 @@ public class CategoryPartitionGenerator {
                 for (Choice choice : category.getChoices()) {
                     if (satisfiesConstraints(choice, activeProperties)) {
                         matchedAny = true;
-                        List<Choice> extended = new ArrayList<>(current);
-                        extended.add(choice);
 
                         if (choice.isError() || choice.isSingle()) {
-                            finalFrames.add(new TestFrame(extended));
+                            if (emittedSpecialChoices.add(choice)) {
+                                List<Choice> extended = new ArrayList<>(current);
+                                extended.add(choice);
+                                finalFrames.add(new TestFrame(extended));
+                            }
                         } else {
+                            List<Choice> extended = new ArrayList<>(current);
+                            extended.add(choice);
                             nextCombinations.add(extended);
                         }
                     }

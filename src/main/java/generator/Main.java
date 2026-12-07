@@ -2,14 +2,20 @@
 
 package generator;
 
+import java.util.ArrayList;
 import java.util.List;
 import quadratic.QuadraticEquationSolver;
 import dateconverter.DateFormatConverter;
 
+import generator.CategoryPartitionGenerator.Category;
+import generator.CategoryPartitionGenerator.Choice;
+import generator.CategoryPartitionGenerator.TestFrame;
+import java.util.Set;
+
 public class Main {
 
     public static void main(String[] args) {
-
+        // Combinatoral Testing
         CombinatorialGenerator generator = new CombinatorialGenerator();
 
         List<List<String>> quadraticParams = List.of(
@@ -112,5 +118,38 @@ public class Main {
         System.out.println("t=3 (3-way): " + dateTWise3.size());
         System.out.println("t=4 (4-way): " + dateTWise4.size());
 
+        // Category Partition Testing
+        CategoryPartitionGenerator cpGenerator = new CategoryPartitionGenerator();
+
+        List<Category> quadraticCategories = List.of(
+                new Category("Coefficient a", List.of(
+                        new Choice("a == 0", Set.of("aZero"), Set.of(), false, false),
+                        new Choice("a > 0", Set.of("aNonZero"), Set.of(), false, false),
+                        new Choice("a < 0", Set.of("aNonZero"), Set.of(), false, false))),
+                new Category("Coefficient b", List.of(
+                        new Choice("b == 0", Set.of("bZero"), Set.of("aZero"), false, false),
+                        new Choice("b != 0", Set.of("bNonZero"), Set.of("aZero"), false, false))),
+                new Category("Coefficient c", List.of(
+                        new Choice("c == 0", Set.of(), Set.of("aZero", "bZero"), true, false),
+                        new Choice("c != 0", Set.of(), Set.of("aZero", "bZero"), false, true),
+                        new Choice("c == 0", Set.of(), Set.of("aZero", "bNonZero"), false, false),
+                        new Choice("c != 0", Set.of(), Set.of("aZero", "bNonZero"), false, false))),
+                new Category("Discriminant", List.of(
+                        new Choice("Delta > 0", Set.of(), Set.of("aNonZero"), false, false),
+                        new Choice("Delta == 0", Set.of(), Set.of("aNonZero"), false, false),
+                        new Choice("Delta < 0", Set.of(), Set.of("aNonZero"), false, false))));
+
+        List<TestFrame> quadraticFrames = cpGenerator.generateFrames(quadraticCategories);
+        System.out.println("Quadratic Test Frames (" + quadraticFrames.size() + "):");
+
+        int frameNum = 1;
+        for (TestFrame frame : quadraticFrames) {
+            List<String> choiceNames = new ArrayList<>();
+            for (Choice c : frame.getSelectedChoices()) {
+                choiceNames.add(c.getName());
+            }
+            System.out.println("TF" + frameNum + ": " + choiceNames);
+            frameNum++;
         }
     }
+}

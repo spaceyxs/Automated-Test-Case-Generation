@@ -5,11 +5,12 @@
  * Learn more about Gradle by exploring our Samples at https://docs.gradle.org/8.14.4/samples
  */
  // AI Use: ChatGPT assisted with Gradle build configuration,
- // JUnit 5 and JaCoCo setup.
+ // JUnit 5, JaCoCo and PIT setup.
 
 plugins {
     id 'java'
     id 'jacoco'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 repositories {
@@ -41,4 +42,22 @@ jacocoTestReport {
         xml.required = true
         csv.required = true
     }
+}
+pitest {
+    pitestVersion = '1.18.2'
+    junit5PluginVersion = '1.2.2'
+
+    targetClasses = project.hasProperty('pitTargetClasses')
+            ? project.property('pitTargetClasses').toString().split(',').toList()
+            : ['quadratic.*', 'dateconverter.*']
+
+    targetTests = project.hasProperty('pitTargetTests')
+            ? project.property('pitTargetTests').toString().split(',').toList()
+            : ['combinatorial.*', 'categorypartition.*', 'metamorphic.*']
+
+    threads = 1
+    mutators = ['DEFAULTS']
+
+    outputFormats = ['HTML', 'XML', 'CSV']
+    timestampedReports = false
 }

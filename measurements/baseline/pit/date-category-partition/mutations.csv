@@ -1,0 +1,3 @@
+DateFormatConverter.java,dateconverter.DateFormatConverter,org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE,convert,11,KILLED,categorypartition.DateCategoryPartitionTest.[engine:junit-jupiter]/[class:categorypartition.DateCategoryPartitionTest]/[method:testTF13()]
+DateFormatConverter.java,dateconverter.DateFormatConverter,org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE,convert,11,SURVIVED,none
+DateFormatConverter.java,dateconverter.DateFormatConverter,org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator,convert,17,KILLED,categorypartition.DateCategoryPartitionTest.[engine:junit-jupiter]/[class:categorypartition.DateCategoryPartitionTest]/[method:testTF12()]

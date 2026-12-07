@@ -7,5 +7,8 @@ build
 # Ignore Java extension build output directory
 bin/
 
+# Ignore local VS Code configuration
+.vscode/
+
 # AI Use: ChatGPT provided Gradle project setup guidance
 # and .gitignore configuration assistance.

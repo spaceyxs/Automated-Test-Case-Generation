@@ -3,8 +3,8 @@ package combinatorial;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.AfterEach; // Yeni
-import org.junit.jupiter.api.TestInfo; // Yeni
+import org.junit.jupiter.api.AfterEach; 
+import org.junit.jupiter.api.TestInfo; 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -50,20 +50,31 @@ public class QuadraticCombinatorialTest {
             } else if (a == 0) {
                 Complex[] roots = solver.solve(a, b, c);
                 assertEquals(1, roots.length);
+                assertEquals(-c/b, roots[0].getReal(), 1e-9);
                 assertEquals(0.0, roots[0].getImaginary(), 1e-9);
             } else {
                 double discriminant = b * b - 4 * a * c;
                 Complex[] roots = solver.solve(a, b, c);
                 if (discriminant > 0) {
+                    double expectedRoot1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+                    double expectedRoot2 = (-b - Math.sqrt(discriminant)) / (2 * a);
                     assertEquals(2, roots.length);
+                    assertEquals(expectedRoot1, roots[0].getReal(), 1e-9);
+                    assertEquals(expectedRoot2, roots[1].getReal(), 1e-9);
                     assertEquals(0.0, roots[0].getImaginary(), 1e-9);
                     assertEquals(0.0, roots[1].getImaginary(), 1e-9);
                 } else if (discriminant == 0) {
                     assertEquals(1, roots.length);
+                    assertEquals(-b / (2 * a), roots[0].getReal(), 1e-9);
                     assertEquals(0.0, roots[0].getImaginary(), 1e-9);
                 } else {
+                    double expectedReal = -b / (2 * a);
+                    double expectedImag = Math.sqrt(-discriminant) / (2 * a);
                     assertEquals(2, roots.length);
-                    assertTrue(roots[0].getImaginary() != 0 && roots[1].getImaginary() != 0);
+                    assertEquals(expectedReal, roots[0].getReal(), 1e-9);
+                    assertEquals(expectedImag, roots[0].getImaginary(), 1e-9);
+                    assertEquals(expectedReal, roots[1].getReal(), 1e-9);
+                    assertEquals(-expectedImag, roots[1].getImaginary(), 1e-9);
                 }
             }
         }

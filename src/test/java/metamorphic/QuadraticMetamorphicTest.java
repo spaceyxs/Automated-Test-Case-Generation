@@ -1,7 +1,10 @@
+// AI Use: ChatGPT assisted with SUT execution count instrumentation.
 package metamorphic;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.TestInfo;
 import static org.junit.jupiter.api.Assertions.*;
 
 import quadratic.QuadraticEquationSolver;
@@ -11,6 +14,9 @@ public class QuadraticMetamorphicTest {
 
     private static final double DELTA = 0.000001;
     private QuadraticEquationSolver solver;
+    private int seedCount;
+    private int followUpCount;
+    private int sutCalls;
 
     // Diverse seeds: two distinct real, repeated real, complex, linear
     private static final double[][] SEEDS = {
@@ -22,7 +28,11 @@ public class QuadraticMetamorphicTest {
 
     @BeforeEach
     void setUp() {
+        seedCount = 0;
+        followUpCount = 0;
+        sutCalls = 0;
         solver = new QuadraticEquationSolver();
+
     }
 
     // Order-independent comparison for non-empty Complex root arrays
@@ -55,9 +65,13 @@ public class QuadraticMetamorphicTest {
 
         for (double[] seed : SEEDS) {
             double a = seed[0], b = seed[1], c = seed[2];
+            seedCount++;
+            sutCalls++;
             Complex[] seedRoots = solver.solve(a, b, c);
 
             for (double k : scales) {
+                followUpCount++;
+                sutCalls++;
                 Complex[] followUpRoots = solver.solve(k * a, k * b, k * c);
                 assertRootsMatch(seedRoots, followUpRoots);
             }
@@ -71,9 +85,13 @@ public class QuadraticMetamorphicTest {
 
         for (double[] seed : SEEDS) {
             double a = seed[0], b = seed[1], c = seed[2];
+            seedCount++;
+            sutCalls++;
             Complex[] seedRoots = solver.solve(a, b, c);
 
             for (double k : scales) {
+                followUpCount++;
+                sutCalls++;
                 Complex[] followUpRoots = solver.solve(a, k * b, k * k * c);
                 Complex[] expectedRoots = new Complex[seedRoots.length];
                 for (int i = 0; i < seedRoots.length; i++) {
@@ -93,11 +111,15 @@ public class QuadraticMetamorphicTest {
 
         for (double[] seed : SEEDS) {
             double a = seed[0], b = seed[1], c = seed[2];
+            seedCount++;
+            sutCalls++;
             Complex[] seedRoots = solver.solve(a, b, c);
 
             for (double h : shifts) {
                 double bFollow = b - 2 * a * h;
                 double cFollow = a * h * h - b * h + c;
+                followUpCount++;
+                sutCalls++;
                 Complex[] followUpRoots = solver.solve(a, bFollow, cFollow);
 
                 Complex[] expectedRoots = new Complex[seedRoots.length];
@@ -108,6 +130,17 @@ public class QuadraticMetamorphicTest {
                 }
                 assertRootsMatch(expectedRoots, followUpRoots);
             }
+        }
+    }
+
+    @AfterEach
+    void reportCount(TestInfo testInfo) {
+        if ("1".equals(System.getenv("COUNT_CASES"))) {
+            String name = testInfo.getTestMethod().get().getName();
+
+            System.out.println("SEED_COUNT: " + name + " = " + seedCount);
+            System.out.println("FOLLOW_UP_COUNT: " + name + " = " + followUpCount);
+            System.out.println("CASE_COUNT: " + name + " = " + sutCalls);
         }
     }
 }

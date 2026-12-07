@@ -1,7 +1,10 @@
+// AI Use: ChatGPT assisted with SUT execution count instrumentation.
 package combinatorial;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach; // Yeni
+import org.junit.jupiter.api.TestInfo; // Yeni
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -18,21 +21,23 @@ public class QuadraticCombinatorialTest {
     private CombinatorialGenerator generator;
     private QuadraticEquationSolver solver;
     private List<List<String>> quadraticParams;
+    private int sutCalls;
 
     @BeforeEach
     void setUp() {
+        sutCalls = 0;
         generator = new CombinatorialGenerator();
         solver = new QuadraticEquationSolver();
         quadraticParams = List.of(
-            List.of("-1", "0", "1"),
-            List.of("-2", "0", "2"),
-            List.of("-1", "0", "1")
-        );
+                List.of("-1", "0", "1"),
+                List.of("-2", "0", "2"),
+                List.of("-1", "0", "1"));
     }
 
     // Helper method
     private void verifyTests(List<List<String>> tests) {
         for (List<String> combo : tests) {
+            sutCalls++;
             double a = Double.parseDouble(combo.get(0));
             double b = Double.parseDouble(combo.get(1));
             double c = Double.parseDouble(combo.get(2));
@@ -102,13 +107,25 @@ public class QuadraticCombinatorialTest {
     // Extra boundary & edge cases
     @Test
     void testLargeCoefficients() {
+        sutCalls++;
         Complex[] roots = solver.solve(1000.0, -3000.0, 2000.0);
         assertEquals(2, roots.length);
     }
 
     @Test
     void testDecimalCoefficients() {
+        sutCalls++;
         Complex[] roots = solver.solve(0.5, -1.5, 1.0);
         assertEquals(2, roots.length);
+    }
+
+    @AfterEach
+    void reportCount(TestInfo testInfo) {
+        if ("1".equals(System.getenv("COUNT_CASES"))) {
+            System.out.println(
+                    "CASE_COUNT: "
+                            + testInfo.getTestMethod().get().getName()
+                            + " = " + sutCalls);
+        }
     }
 }

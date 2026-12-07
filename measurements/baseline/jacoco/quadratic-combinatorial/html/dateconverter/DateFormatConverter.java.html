@@ -5,21 +5,21 @@ package dateconverter;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-<span class="fc" id="L8">public class DateFormatConverter {</span>
+<span class="nc" id="L8">public class DateFormatConverter {</span>
 
     public String convert(String dateStr) {
-<span class="fc bfc" id="L11" title="All 4 branches covered.">        if (dateStr == null || !dateStr.matches(&quot;\\d{4}-\\d{2}-\\d{2}&quot;)) {</span>
-<span class="fc" id="L12">            throw new IllegalArgumentException(&quot;Invalid date format. Expected YYYY-MM-DD: &quot; + dateStr);</span>
+<span class="nc bnc" id="L11" title="All 4 branches missed.">        if (dateStr == null || !dateStr.matches(&quot;\\d{4}-\\d{2}-\\d{2}&quot;)) {</span>
+<span class="nc" id="L12">            throw new IllegalArgumentException(&quot;Invalid date format. Expected YYYY-MM-DD: &quot; + dateStr);</span>
         }
 
         try {
-<span class="fc" id="L16">            LocalDate date = LocalDate.parse(dateStr);</span>
-<span class="fc" id="L17">            return String.format(&quot;%02d/%02d/%04d&quot;,</span>
-<span class="fc" id="L18">                    date.getDayOfMonth(),</span>
-<span class="fc" id="L19">                    date.getMonthValue(),</span>
-<span class="fc" id="L20">                    date.getYear());</span>
-<span class="fc" id="L21">        } catch (DateTimeParseException e) {</span>
-<span class="fc" id="L22">            throw new IllegalArgumentException(&quot;Invalid calendar date: &quot; + dateStr, e);</span>
+<span class="nc" id="L16">            LocalDate date = LocalDate.parse(dateStr);</span>
+<span class="nc" id="L17">            return String.format(&quot;%02d/%02d/%04d&quot;,</span>
+<span class="nc" id="L18">                    date.getDayOfMonth(),</span>
+<span class="nc" id="L19">                    date.getMonthValue(),</span>
+<span class="nc" id="L20">                    date.getYear());</span>
+<span class="nc" id="L21">        } catch (DateTimeParseException e) {</span>
+<span class="nc" id="L22">            throw new IllegalArgumentException(&quot;Invalid calendar date: &quot; + dateStr, e);</span>
         }
     }
 }

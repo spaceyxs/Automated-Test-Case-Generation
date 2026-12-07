@@ -28,7 +28,14 @@ dependencies {
 
 test {
     useJUnitPlatform()
-    finalizedBy jacocoTestReport
+
+    if (project.hasProperty('timingOnly')) {
+        jacoco {
+            enabled = false
+        }
+    } else {
+        finalizedBy jacocoTestReport
+    }
 }
 jacoco {
     toolVersion = '0.8.13'

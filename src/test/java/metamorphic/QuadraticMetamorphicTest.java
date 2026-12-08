@@ -78,6 +78,34 @@ public class QuadraticMetamorphicTest {
         }
     }
 
+    @Test
+    void testMR1_DegenerateCoefficientScaling() {
+        double[] scales = { 2.0, -3.0, 0.5 };
+
+        // No solution: 0x^2 + 0x + 5 = 0
+        seedCount++;
+        sutCalls++;
+        Complex[] noSolSeed = solver.solve(0, 0, 5);
+        assertNotNull(noSolSeed);
+        for (double k : scales) {
+            followUpCount++;
+            sutCalls++;
+            Complex[] noSolFollowUp = solver.solve(0, 0, k * 5);
+            assertNotNull(noSolFollowUp);
+            assertEquals(noSolSeed.length, noSolFollowUp.length);
+        }
+
+        // Infinite solutions: 0x^2 + 0x + 0 = 0
+        seedCount++;
+        sutCalls++;
+        assertThrows(IllegalArgumentException.class, () -> solver.solve(0, 0, 0));
+        for (double k : scales) {
+            followUpCount++;
+            sutCalls++;
+            assertThrows(IllegalArgumentException.class, () -> solver.solve(k * 0, k * 0, k * 0));
+        }
+    }
+
     // MR2: scales all roots by k
     @Test
     void testMR2_RootScaling() {

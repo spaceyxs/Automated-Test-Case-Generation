@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Automated-Test-Case-Generation</a> &gt; <a href="index.source.html" class="el_package">generator</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">//AI use: ChatGPT used for algorithm concept explanations and code compilation error fixes.
+
+package generator;
+
+import java.util.ArrayList;
+import java.util.List;
+import quadratic.QuadraticEquationSolver;
+import dateconverter.DateFormatConverter;
+
+import generator.CategoryPartitionGenerator.Category;
+import generator.CategoryPartitionGenerator.Choice;
+import generator.CategoryPartitionGenerator.TestFrame;
+import java.util.Set;
+
+<span class="nc" id="L15">public class Main {</span>
+
+    public static void main(String[] args) {
+        // Combinatoral Testing
+<span class="nc" id="L19">        CombinatorialGenerator generator = new CombinatorialGenerator();</span>
+
+<span class="nc" id="L21">        List&lt;List&lt;String&gt;&gt; quadraticParams = List.of(</span>
+<span class="nc" id="L22">                List.of(&quot;-1&quot;, &quot;0&quot;, &quot;1&quot;), // a</span>
+<span class="nc" id="L23">                List.of(&quot;-2&quot;, &quot;0&quot;, &quot;2&quot;), // b</span>
+<span class="nc" id="L24">                List.of(&quot;-1&quot;, &quot;0&quot;, &quot;1&quot;) // c</span>
+        );
+
+<span class="nc" id="L27">        List&lt;List&lt;String&gt;&gt; quadraticTests = generator.allCombinations(quadraticParams);</span>
+<span class="nc" id="L28">        QuadraticEquationSolver solver = new QuadraticEquationSolver();</span>
+
+<span class="nc bnc" id="L30" title="All 2 branches missed.">        for (List&lt;String&gt; combination : quadraticTests) {</span>
+            try {
+<span class="nc" id="L32">                double a = Double.parseDouble(combination.get(0));</span>
+<span class="nc" id="L33">                double b = Double.parseDouble(combination.get(1));</span>
+<span class="nc" id="L34">                double c = Double.parseDouble(combination.get(2));</span>
+<span class="nc" id="L35">                QuadraticEquationSolver.Complex[] roots = solver.solve(a, b, c);</span>
+<span class="nc" id="L36">                System.out.println(</span>
+<span class="nc" id="L37">                        &quot;For a=&quot; + a + &quot;, b=&quot; + b + &quot;, c=&quot; + c + &quot; =&gt; Roots: &quot; + java.util.Arrays.toString(roots));</span>
+<span class="nc" id="L38">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L39">                System.out.println(&quot;For combination &quot; + combination + &quot; =&gt; &quot; + e.getMessage());</span>
+<span class="nc" id="L40">            }</span>
+<span class="nc" id="L41">        }</span>
+
+<span class="nc" id="L43">        List&lt;List&lt;String&gt;&gt; dateParams = List.of(</span>
+<span class="nc" id="L44">                List.of(&quot;1000&quot;, &quot;2023&quot;, &quot;2024&quot;, &quot;2099&quot;, &quot;abcd&quot;), // normal, leap, invalid</span>
+<span class="nc" id="L45">                List.of(&quot;00&quot;, &quot;01&quot;, &quot;02&quot;, &quot;04&quot;, &quot;13&quot;), // lower invalid, 31-day, February, 30-day, upper invalid</span>
+<span class="nc" id="L46">                List.of(&quot;00&quot;, &quot;01&quot;, &quot;29&quot;, &quot;30&quot;, &quot;31&quot;), // lower invalid, lower valid, leap bound, 30 day bound, 31d</span>
+<span class="nc" id="L47">                List.of(&quot;-&quot;, &quot;/&quot;)); // valid, invalid</span>
+
+<span class="nc" id="L49">        List&lt;List&lt;String&gt;&gt; dateTests = generator.allCombinations(dateParams);</span>
+<span class="nc" id="L50">        DateFormatConverter converter = new DateFormatConverter();</span>
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        for (List&lt;String&gt; combination : dateTests) {</span>
+<span class="nc" id="L52">            String year = combination.get(0);</span>
+<span class="nc" id="L53">            String month = combination.get(1);</span>
+<span class="nc" id="L54">            String day = combination.get(2);</span>
+<span class="nc" id="L55">            String sep = combination.get(3);</span>
+<span class="nc" id="L56">            String dateStr = year + sep + month + sep + day;</span>
+            try {
+<span class="nc" id="L58">                String converted = converter.convert(dateStr);</span>
+<span class="nc" id="L59">                System.out.println(&quot;Converted date: &quot; + converted);</span>
+<span class="nc" id="L60">            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L61">                System.out.println(&quot;Error converting date '&quot; + dateStr + &quot;': &quot; + e.getMessage());</span>
+<span class="nc" id="L62">            }</span>
+
+<span class="nc" id="L64">        }</span>
+
+        // ECC
+<span class="nc" id="L67">        List&lt;List&lt;String&gt;&gt; quadraticTests1 = generator.eachChoice(quadraticParams);</span>
+<span class="nc" id="L68">        System.out.println(&quot;\n--- Quad ECC ---&quot;);</span>
+
+<span class="nc bnc" id="L70" title="All 2 branches missed.">        for (List&lt;String&gt; combination : quadraticTests1) {</span>
+<span class="nc" id="L71">            System.out.println(combination);</span>
+<span class="nc" id="L72">        }</span>
+<span class="nc" id="L73">        List&lt;List&lt;String&gt;&gt; dateTests1 = generator.eachChoice(dateParams);</span>
+<span class="nc" id="L74">        System.out.println(&quot;\n--- Date ECC ---&quot;);</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">        for (List&lt;String&gt; combination : dateTests1) {</span>
+<span class="nc" id="L76">            System.out.println(combination);</span>
+<span class="nc" id="L77">        }</span>
+
+        // PWC
+<span class="nc" id="L80">        List&lt;List&lt;String&gt;&gt; quadraticTests2 = generator.pairwise(quadraticParams);</span>
+<span class="nc" id="L81">        System.out.println(&quot;\n--- Quad PWC ---&quot;);</span>
+
+<span class="nc bnc" id="L83" title="All 2 branches missed.">        for (List&lt;String&gt; combination : quadraticTests2) {</span>
+<span class="nc" id="L84">            System.out.println(combination);</span>
+<span class="nc" id="L85">        }</span>
+
+<span class="nc" id="L87">        List&lt;List&lt;String&gt;&gt; dateTests2 = generator.pairwise(dateParams);</span>
+<span class="nc" id="L88">        System.out.println(&quot;\n--- Date PWC ---&quot;);</span>
+
+<span class="nc bnc" id="L90" title="All 2 branches missed.">        for (List&lt;String&gt; combination : dateTests2) {</span>
+<span class="nc" id="L91">            System.out.println(combination);</span>
+<span class="nc" id="L92">        }</span>
+
+        // BCC
+<span class="nc" id="L95">        List&lt;List&lt;String&gt;&gt; quadraticTests3 = generator.baseChoice(quadraticParams, List.of(&quot;1&quot;, &quot;2&quot;, &quot;-1&quot;));</span>
+<span class="nc" id="L96">        System.out.println(&quot;\n--- Quad BCC ---&quot;);</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">        for (List&lt;String&gt; combination : quadraticTests3) {</span>
+<span class="nc" id="L98">            System.out.println(combination);</span>
+<span class="nc" id="L99">        }</span>
+<span class="nc" id="L100">        List&lt;List&lt;String&gt;&gt; dateTests3 = generator.baseChoice(dateParams, List.of(&quot;2023&quot;, &quot;04&quot;, &quot;30&quot;, &quot;-&quot;));</span>
+<span class="nc" id="L101">        System.out.println(&quot;\n--- Date BCC ---&quot;);</span>
+<span class="nc bnc" id="L102" title="All 2 branches missed.">        for (List&lt;String&gt; combination : dateTests3) {</span>
+<span class="nc" id="L103">            System.out.println(combination);</span>
+<span class="nc" id="L104">        }</span>
+        // tWise
+<span class="nc" id="L106">        List&lt;List&lt;String&gt;&gt; quadraticTests4 = generator.tWise(quadraticParams, 3);</span>
+<span class="nc" id="L107">        System.out.println(&quot;\n--- Quad tWise ---&quot;);</span>
+<span class="nc bnc" id="L108" title="All 2 branches missed.">        for (List&lt;String&gt; combination : quadraticTests4) {</span>
+<span class="nc" id="L109">            System.out.println(combination);</span>
+<span class="nc" id="L110">        }</span>
+
+<span class="nc" id="L112">        List&lt;List&lt;String&gt;&gt; dateTWise2 = generator.tWise(dateParams, 2);</span>
+<span class="nc" id="L113">        List&lt;List&lt;String&gt;&gt; dateTWise3 = generator.tWise(dateParams, 3);</span>
+<span class="nc" id="L114">        List&lt;List&lt;String&gt;&gt; dateTWise4 = generator.tWise(dateParams, 4);</span>
+<span class="nc" id="L115">        System.out.println(&quot;\n--- Date tWise ---&quot;);</span>
+<span class="nc" id="L116">        System.out.println(&quot;ACoC: &quot; + dateTests.size());</span>
+<span class="nc" id="L117">        System.out.println(&quot;t=2 (PWC): &quot; + dateTWise2.size());</span>
+<span class="nc" id="L118">        System.out.println(&quot;t=3 (3-way): &quot; + dateTWise3.size());</span>
+<span class="nc" id="L119">        System.out.println(&quot;t=4 (4-way): &quot; + dateTWise4.size());</span>
+
+        // Category Partition Testing
+<span class="nc" id="L122">        CategoryPartitionGenerator cpGenerator = new CategoryPartitionGenerator();</span>
+        // Quadratic Category-Partition Testing
+<span class="nc" id="L124">        List&lt;Category&gt; quadraticCategories = List.of(</span>
+<span class="nc" id="L125">                new Category(&quot;Coefficient a&quot;, List.of(</span>
+<span class="nc" id="L126">                        new Choice(&quot;a == 0&quot;, Set.of(&quot;aZero&quot;), Set.of(), false, false),</span>
+<span class="nc" id="L127">                        new Choice(&quot;a &gt; 0&quot;, Set.of(&quot;aNonZero&quot;), Set.of(), false, false),</span>
+<span class="nc" id="L128">                        new Choice(&quot;a &lt; 0&quot;, Set.of(&quot;aNonZero&quot;), Set.of(), false, false))),</span>
+<span class="nc" id="L129">                new Category(&quot;Coefficient b&quot;, List.of(</span>
+<span class="nc" id="L130">                        new Choice(&quot;b == 0&quot;, Set.of(&quot;bZero&quot;), Set.of(&quot;aZero&quot;), false, false),</span>
+<span class="nc" id="L131">                        new Choice(&quot;b != 0&quot;, Set.of(&quot;bNonZero&quot;), Set.of(&quot;aZero&quot;), false, false))),</span>
+<span class="nc" id="L132">                new Category(&quot;Coefficient c&quot;, List.of(</span>
+<span class="nc" id="L133">                        new Choice(&quot;c == 0&quot;, Set.of(), Set.of(&quot;aZero&quot;, &quot;bZero&quot;), true, false),</span>
+<span class="nc" id="L134">                        new Choice(&quot;c != 0&quot;, Set.of(), Set.of(&quot;aZero&quot;, &quot;bZero&quot;), false, true),</span>
+<span class="nc" id="L135">                        new Choice(&quot;c == 0&quot;, Set.of(), Set.of(&quot;aZero&quot;, &quot;bNonZero&quot;), false, false),</span>
+<span class="nc" id="L136">                        new Choice(&quot;c != 0&quot;, Set.of(), Set.of(&quot;aZero&quot;, &quot;bNonZero&quot;), false, false))),</span>
+<span class="nc" id="L137">                new Category(&quot;Discriminant&quot;, List.of(</span>
+<span class="nc" id="L138">                        new Choice(&quot;Delta &gt; 0&quot;, Set.of(), Set.of(&quot;aNonZero&quot;), false, false),</span>
+<span class="nc" id="L139">                        new Choice(&quot;Delta == 0&quot;, Set.of(), Set.of(&quot;aNonZero&quot;), false, false),</span>
+<span class="nc" id="L140">                        new Choice(&quot;Delta &lt; 0&quot;, Set.of(), Set.of(&quot;aNonZero&quot;), false, false))));</span>
+
+<span class="nc" id="L142">        List&lt;TestFrame&gt; quadraticFrames = cpGenerator.generateFrames(quadraticCategories);</span>
+<span class="nc" id="L143">        System.out.println(&quot;Quadratic Test Frames (&quot; + quadraticFrames.size() + &quot;):&quot;);</span>
+
+<span class="nc" id="L145">        int frameNum = 1;</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">        for (TestFrame frame : quadraticFrames) {</span>
+<span class="nc" id="L147">            List&lt;String&gt; choiceNames = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">            for (Choice c : frame.getSelectedChoices()) {</span>
+<span class="nc" id="L149">                choiceNames.add(c.getName());</span>
+<span class="nc" id="L150">            }</span>
+<span class="nc" id="L151">            System.out.println(&quot;TF&quot; + frameNum + &quot;: &quot; + choiceNames);</span>
+<span class="nc" id="L152">            frameNum++;</span>
+<span class="nc" id="L153">        }</span>
+
+        // Date Category-Partition Testing
+        // Date Category-Partition Testing
+<span class="nc" id="L157">        List&lt;Category&gt; dateCategories = List.of(</span>
+<span class="nc" id="L158">                new Category(&quot;Input Format&quot;, List.of(</span>
+<span class="nc" id="L159">                        new Choice(&quot;null&quot;, Set.of(), Set.of(), true, false),</span>
+<span class="nc" id="L160">                        new Choice(&quot;Empty string&quot;, Set.of(), Set.of(), true, false),</span>
+<span class="nc" id="L161">                        new Choice(&quot;Invalid format&quot;, Set.of(), Set.of(), true, false),</span>
+<span class="nc" id="L162">                        new Choice(&quot;Valid format (YYYY-MM-DD)&quot;, Set.of(&quot;ValidFormat&quot;), Set.of(), false, false))),</span>
+<span class="nc" id="L163">                new Category(&quot;Month Type&quot;, List.of(</span>
+<span class="nc" id="L164">                        new Choice(&quot;Invalid month (&lt; 01 or &gt; 12)&quot;, Set.of(), Set.of(&quot;ValidFormat&quot;), true, false),</span>
+<span class="nc" id="L165">                        new Choice(&quot;31-day month&quot;, Set.of(&quot;Month31&quot;), Set.of(&quot;ValidFormat&quot;), false, false),</span>
+<span class="nc" id="L166">                        new Choice(&quot;30-day month&quot;, Set.of(&quot;Month30&quot;), Set.of(&quot;ValidFormat&quot;), false, false),</span>
+<span class="nc" id="L167">                        new Choice(&quot;February&quot;, Set.of(&quot;Feb&quot;), Set.of(&quot;ValidFormat&quot;), false, false))),</span>
+<span class="nc" id="L168">                new Category(&quot;Year Type&quot;, List.of(</span>
+<span class="nc" id="L169">                        new Choice(&quot;Leap year&quot;, Set.of(&quot;LeapYear&quot;), Set.of(&quot;Feb&quot;), false, false),</span>
+<span class="nc" id="L170">                        new Choice(&quot;Non-leap year&quot;, Set.of(&quot;NonLeapYear&quot;), Set.of(&quot;Feb&quot;), false, false))),</span>
+<span class="nc" id="L171">                new Category(&quot;Day Value&quot;, List.of(</span>
+<span class="nc" id="L172">                        new Choice(&quot;Day &lt; 01&quot;, Set.of(), Set.of(&quot;ValidFormat&quot;), true, false),</span>
+<span class="nc" id="L173">                        new Choice(&quot;01 &lt;= Day &lt;= 28&quot;, Set.of(), Set.of(&quot;ValidFormat&quot;), false, false),</span>
+<span class="nc" id="L174">                        new Choice(&quot;Day == 29&quot;, Set.of(), Set.of(&quot;ValidFormat&quot;), false, false),</span>
+<span class="nc" id="L175">                        new Choice(&quot;Day == 30&quot;, Set.of(), Set.of(&quot;ValidFormat&quot;), false, false),</span>
+<span class="nc" id="L176">                        new Choice(&quot;Day == 31&quot;, Set.of(), Set.of(&quot;ValidFormat&quot;), false, false),</span>
+<span class="nc" id="L177">                        new Choice(&quot;Day &gt; 31&quot;, Set.of(), Set.of(&quot;ValidFormat&quot;), true, false))));</span>
+
+<span class="nc" id="L179">        List&lt;TestFrame&gt; dateFrames = cpGenerator.generateFrames(dateCategories);</span>
+
+<span class="nc" id="L181">        System.out.println(&quot;\nDate Test Frames (&quot; + dateFrames.size() + &quot;):&quot;);</span>
+
+<span class="nc" id="L183">        frameNum = 1;</span>
+<span class="nc bnc" id="L184" title="All 2 branches missed.">        for (TestFrame frame : dateFrames) {</span>
+<span class="nc" id="L185">            List&lt;String&gt; choiceNames = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">            for (Choice c : frame.getSelectedChoices()) {</span>
+<span class="nc" id="L187">                choiceNames.add(c.getName());</span>
+<span class="nc" id="L188">            }</span>
+<span class="nc" id="L189">            System.out.println(&quot;TF&quot; + frameNum + &quot;: &quot; + choiceNames);</span>
+<span class="nc" id="L190">            frameNum++;</span>
+<span class="nc" id="L191">        }</span>
+<span class="nc" id="L192">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

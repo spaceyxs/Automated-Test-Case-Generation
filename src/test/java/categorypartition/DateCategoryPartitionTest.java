@@ -30,13 +30,15 @@ public class DateCategoryPartitionTest {
     @Test
     void testTF2() {
         sutCalls++;
-        assertThrows(IllegalArgumentException.class, () -> converter.convert(""));
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> converter.convert(""));
+        assertTrue(exception.getMessage().contains("Invalid date format"));
     }
 
     @Test
     void testTF3() {
         sutCalls++;
-        assertThrows(IllegalArgumentException.class, () -> converter.convert("2024/01/15"));
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> converter.convert("2024/01/15"));
+        assertTrue(exception.getMessage().contains("Invalid date format"));
     }
 
     @Test

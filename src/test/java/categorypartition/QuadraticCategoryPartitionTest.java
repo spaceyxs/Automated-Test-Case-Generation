@@ -60,41 +60,46 @@ public class QuadraticCategoryPartitionTest {
         assertEquals(0.0, roots[0].getImaginary(), DELTA);
     }
 
-    // TF5: 2 distinct real roots (2.0, 1.0)
+    // TF5: a>0 , delta > 0, -> 2x^2 - 5x +2 = 0 distinct real roots (2.0, 0.5)
     @Test
     void testTF5() {
         sutCalls++;
-        Complex[] roots = solver.solve(1, -3, 2);
+        Complex[] roots = solver.solve(2, -5, 2);
         assertNotNull(roots);
         assertEquals(2, roots.length);
         assertEquals(2.0, roots[0].getReal(), DELTA);
         assertEquals(0.0, roots[0].getImaginary(), DELTA);
-        assertEquals(1.0, roots[1].getReal(), DELTA);
+        assertEquals(0.5, roots[1].getReal(), DELTA);
         assertEquals(0.0, roots[1].getImaginary(), DELTA);
+        assertEquals("2.0", roots[0].toString());
+        assertEquals("0.5", roots[1].toString());
+        
     }
 
-    // TF6: repeated real root (1.0)
+    // TF6: a>0, delta = 0, -> 2x^2 - 4x + 2 = 0 repeated real root (1.0)
     @Test
     void testTF6() {
         sutCalls++;
-        Complex[] roots = solver.solve(1, -2, 1);
+        Complex[] roots = solver.solve(2, -4, 2);
         assertNotNull(roots);
         assertEquals(1, roots.length);
         assertEquals(1.0, roots[0].getReal(), DELTA);
         assertEquals(0.0, roots[0].getImaginary(), DELTA);
     }
 
-    // TF7: 2 complex roots (0 +/- 1i)
+    // TF7: a>0, delta < 0, -> 2x^2 + 4x + 10 = 0. 2 complex roots (1.0 +/-2.0i)
     @Test
     void testTF7() {
         sutCalls++;
-        Complex[] roots = solver.solve(1, 0, 1);
+        Complex[] roots = solver.solve(2, 4, 10);
         assertNotNull(roots);
         assertEquals(2, roots.length);
-        assertEquals(0.0, roots[0].getReal(), DELTA);
-        assertEquals(0.0, roots[1].getReal(), DELTA);
-        assertEquals(1.0, Math.abs(roots[0].getImaginary()), DELTA);
-        assertEquals(-roots[0].getImaginary(), roots[1].getImaginary(), DELTA);
+        assertEquals(-1.0, roots[0].getReal(), DELTA);
+        assertEquals(-1.0, roots[1].getReal(), DELTA);
+        assertEquals(2.0, roots[0].getImaginary(), DELTA);
+        assertEquals(-2.0, roots[1].getImaginary(), DELTA);
+        assertEquals("-1.0 + 2.0i", roots[0].toString());
+        assertEquals("-1.0 - 2.0i", roots[1].toString());
     }
 
     // TF8: 2 distinct real roots (-1.0, 3.0)

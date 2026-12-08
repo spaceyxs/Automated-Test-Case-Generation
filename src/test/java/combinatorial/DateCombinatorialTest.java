@@ -115,8 +115,10 @@ public class DateCombinatorialTest {
     @Test
     void testEmptyInput() {
         sutCalls++;
-        assertThrows(IllegalArgumentException.class, () -> converter.convert(""));
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> converter.convert(""));
+        assertTrue(exception.getMessage().contains("Invalid date format"));
     }
+    
 
     @AfterEach
     void reportCount(TestInfo testInfo) {

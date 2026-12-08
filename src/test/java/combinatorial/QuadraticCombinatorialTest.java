@@ -121,6 +121,9 @@ public class QuadraticCombinatorialTest {
         sutCalls++;
         Complex[] roots = solver.solve(1000.0, -3000.0, 2000.0);
         assertEquals(2, roots.length);
+        assertEquals(2.0, roots[0].getReal(), 1e-9);
+        assertEquals(1.0, roots[1].getReal(), 1e-9);
+
     }
 
     @Test
@@ -128,7 +131,43 @@ public class QuadraticCombinatorialTest {
         sutCalls++;
         Complex[] roots = solver.solve(0.5, -1.5, 1.0);
         assertEquals(2, roots.length);
+        assertEquals(2.0, roots[0].getReal(), 1e-9);
+        assertEquals(1.0, roots[1].getReal(), 1e-9);
+        
     }
+
+    // Complex root with non-unit a (2x^2 + 4x + 10 = 0 -> -1.0 +/- 2.0i)
+    @Test 
+    void testComplexRoots1() {
+        sutCalls++;
+        Complex[] roots = solver.solve(2.0, 4.0, 10.0);
+        assertEquals(2, roots.length);
+        assertEquals(-1.0, roots[0].getReal(), 1e-9);
+        assertEquals(-1.0, roots[1].getReal(), 1e-9);
+        assertEquals(2.0, roots[0].getImaginary(), 1e-9);
+        assertEquals(-2.0, roots[1].getImaginary(), 1e-9);
+    }
+    //Double root with non-unit a (2x^2 + 4x + 2 = 0 -> -1.0)
+    @Test
+    void testDoubleRoot1() {
+        sutCalls++;
+        Complex[] roots = solver.solve(2.0, 4.0, 2.0);
+        assertEquals(1, roots.length);
+        assertEquals(-1.0, roots[0].getReal(), 1e-9);
+        assertEquals(0.0, roots[0].getImaginary(), 1e-9);
+    }
+    @Test
+    void testComplexToString() {
+        sutCalls++;
+        Complex[] realRoots = solver.solve(1.0, -3.0, 2.0);
+        assertEquals("2.0", realRoots[0].toString());
+
+        sutCalls++;
+        Complex[] complexRoots = solver.solve(1.0, -2.0, 5.0);
+        assertEquals("1.0 + 2.0i", complexRoots[0].toString());
+        assertEquals("1.0 - 2.0i", complexRoots[1].toString());
+    }
+
 
     @AfterEach
     void reportCount(TestInfo testInfo) {

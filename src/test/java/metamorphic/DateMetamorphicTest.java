@@ -1,4 +1,4 @@
-// AI Use: ChatGPT assisted with SUT execution count instrumentation.
+// AI Use: ChatGPT assisted with SUT execution count instrumentation and error hahandling.
 package metamorphic;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -135,6 +135,50 @@ public class DateMetamorphicTest {
         }
         assertTrue(executedCount > 0, "No valid MR3 tests were executed. Check seed and addedMonths values.");
     }
+    // M4: Look up invalid format seperators and ensure the it throws an exception.
+    @Test
+    void testM4InvalidFormat() {
+        String[] seeds= {"2024-10-15","2020-01-01"};
+        String[] invalidSeps = {"/","."};
+        for(int i = 0; i < seeds.length; i++){
+            seedCount++;
+            sutCalls++;
+            assertNotNull(converter.convert(seeds[i]));
+
+            for(int j = 0; j < invalidSeps.length; j++){
+
+                String followUp = seeds[i].replace("-", invalidSeps[j]);
+                followUpCount++;
+                sutCalls++;
+                IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> converter.convert(followUp));
+                assertTrue(ex.getMessage().contains("Invalid date format"));
+            }
+        }
+        // Null input should fail with the same format error
+        seedCount++;
+        sutCalls++;
+        IllegalArgumentException nullEx = assertThrows(IllegalArgumentException.class, () -> converter.convert(null));
+        assertTrue(nullEx.getMessage().contains("Invalid date format"));
+    }
+    // MR5: Shifting a valid leap day to a non-leap year. Make the calendar date invalid
+    @Test
+    void testMR5LeapDayToNonLeapYear() {
+        String seed = "2020-02-29"; // Leap day
+        int[] nonLeapShifts= {1, -1, 2 }; // Non-leap years
+
+        seedCount++;
+        sutCalls++;
+        assertNotNull(converter.convert(seed));
+
+        int baseYear = Integer.parseInt(seed.substring(0, 4));
+        for (int i = 0; i < nonLeapShifts.length; i++) {
+        
+            String followUp = String.format("%04d-02-29", baseYear + nonLeapShifts[i]);
+            followUpCount++;
+            sutCalls++;
+            assertThrows(IllegalArgumentException.class, () -> converter.convert(followUp));
+        }
+    }   
 
     @AfterEach
     void reportCount(TestInfo testInfo) {

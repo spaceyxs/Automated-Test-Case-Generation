@@ -9,7 +9,7 @@ from pathlib import Path
 import argparse
 
 parser = argparse.ArgumentParser()
-parser.add_argument("phase", choices=["baseline", "improved"])
+parser.add_argument("phase", choices=["baseline", "final"])
 args = parser.parse_args()
 
 REPETITIONS = 5

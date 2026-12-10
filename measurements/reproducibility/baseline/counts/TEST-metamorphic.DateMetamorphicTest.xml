@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="metamorphic.DateMetamorphicTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-10T01:27:21.197Z" hostname="Spacey" time="0.016">
+  <properties/>
+  <testcase name="testMR3Month()" classname="metamorphic.DateMetamorphicTest" time="0.008"/>
+  <testcase name="testMR1Year()" classname="metamorphic.DateMetamorphicTest" time="0.003"/>
+  <testcase name="testMR2Day()" classname="metamorphic.DateMetamorphicTest" time="0.003"/>
+  <system-out><![CDATA[SEED_COUNT: testMR3Month = 3
+FOLLOW_UP_COUNT: testMR3Month = 6
+SKIPPED_COUNT: testMR3Month = 3
+CASE_COUNT: testMR3Month = 9
+SEED_COUNT: testMR1Year = 3
+FOLLOW_UP_COUNT: testMR1Year = 9
+SKIPPED_COUNT: testMR1Year = 0
+CASE_COUNT: testMR1Year = 12
+SEED_COUNT: testMR2Day = 3
+FOLLOW_UP_COUNT: testMR2Day = 8
+SKIPPED_COUNT: testMR2Day = 1
+CASE_COUNT: testMR2Day = 11
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

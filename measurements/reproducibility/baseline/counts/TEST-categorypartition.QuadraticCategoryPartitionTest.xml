@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="categorypartition.QuadraticCategoryPartitionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-10T01:27:20.716Z" hostname="Spacey" time="0.017">
+  <properties/>
+  <testcase name="testTF1()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF2()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF3()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF4()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF5()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF6()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF7()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF8()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF9()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF10()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <system-out><![CDATA[CASE_COUNT: testTF1 = 1
+CASE_COUNT: testTF2 = 1
+CASE_COUNT: testTF3 = 1
+CASE_COUNT: testTF4 = 1
+CASE_COUNT: testTF5 = 1
+CASE_COUNT: testTF6 = 1
+CASE_COUNT: testTF7 = 1
+CASE_COUNT: testTF8 = 1
+CASE_COUNT: testTF9 = 1
+CASE_COUNT: testTF10 = 1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

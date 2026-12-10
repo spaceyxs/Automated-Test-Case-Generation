@@ -89,13 +89,17 @@ Automated-Test-Case-Generation/
 │   │   ├── README.md
 │   │   ├── jacoco/
 │   │   └── pit/
-│   └── final/
+│   ├── final/
+│   │   ├── README.md
+│   │   ├── jacoco/
+│   │   ├── jacoco-sut-only/
+│   │   ├── pit/
+│   │   ├── counts/
+│   │   └── timing/
+│   └── reproducibility/
 │       ├── README.md
-│       ├── jacoco/
-│       ├── jacoco-sut-only/
-│       ├── pit/
-│       ├── counts/
-│       └── timing/
+│       ├── baseline/
+│       └── final/
 ├── scripts/
 │   └── measure_execution_time.py
 ├── gradle/
@@ -769,6 +773,7 @@ The measurement documentation describes the data sources, file formats, measurem
 - [Baseline Measurements](measurements/baseline/README.md)
 - [Intermediate Measurements](measurements/intermediate/README.md)
 - [Final Measurements](measurements/final/README.md)
+- [Reproducibility Verification](measurements/reproducibility/README.md)
 
 ### Direct Data Links
 
@@ -801,6 +806,7 @@ Separate Git branches are maintained to preserve the original and improved versi
 | Original baseline checkpoint | `57bf5d2` |
 | Baseline with SUT-only coverage configuration | `f06ebcd` |
 | Final measurement checkpoint | `8d10fe8` |
+| Final reproducibility checkpoint | `c9a7b19` |
 
 The original baseline checkpoint preserves the test suites and measurement configuration before improvements.
 
@@ -824,6 +830,14 @@ The final measurement checkpoint identifies the improved test suites and collect
 
 Use the same tool versions, measurement settings, coverage reporting scope, and mutation operators for both versions.
 
+### Reproducibility Verification
+
+The baseline and final measurements were reproduced using a separate clone of the repository.
+
+The verification procedure, comparison results, and reproduced measurement files are available in:
+
+[Reproducibility Verification](measurements/reproducibility/README.md)
+
 ### Reproduction Requirements
 
 The following measurements should match the original results when using the same code and configuration:
@@ -845,18 +859,3 @@ Save each generated report before running another measurement configuration.
 The timing script may overwrite the corresponding measurement CSV files.
 
 Use a separate working copy when reproducing the experiments to preserve the original experimental data.
-
-## 15. Project Deliverables
-
-- Java implementations of both systems under test
-- Combinatorial and category-partition test generators
-- Six individual test suites
-- Baseline and improved test suite versions
-- JaCoCo structural coverage reports
-- PIT mutation testing reports
-- Raw SUT execution counts
-- Raw execution time measurements
-- Execution time statistics
-- Measurement scripts
-- Reproduction documentation
-- IEEE-format project report and demonstration video (submitted separately)

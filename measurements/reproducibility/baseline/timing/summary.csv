@@ -1,0 +1,10 @@
+suite,repetitions,mean_ms,std_dev_ms,min_ms,max_ms
+quadratic-combinatorial,5,94.6,8.905054744357274,87.0,110.0
+date-combinatorial,5,484.2,14.515508947329405,463.0,504.0
+quadratic-category-partition,5,50.2,4.54972526643093,45.0,55.0
+date-category-partition,5,90.8,13.16054710108968,82.0,114.0
+quadratic-metamorphic,5,34.8,3.03315017762062,33.0,40.0
+date-metamorphic,5,49.2,2.7748873851023217,47.0,54.0
+quadratic-combined,5,122.4,10.014988766843423,110.0,137.0
+date-combined,5,533.4,28.684490582891655,512.0,581.0
+combined,5,556.4,25.22498761149354,532.0,599.0000000000001

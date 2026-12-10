@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="combinatorial.QuadraticCombinatorialTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-10T01:07:41.829Z" hostname="Spacey" time="0.032">
+  <properties/>
+  <testcase name="testBCC()" classname="combinatorial.QuadraticCombinatorialTest" time="0.004"/>
+  <testcase name="testECC()" classname="combinatorial.QuadraticCombinatorialTest" time="0.004"/>
+  <testcase name="testPWC()" classname="combinatorial.QuadraticCombinatorialTest" time="0.003"/>
+  <testcase name="testACoC()" classname="combinatorial.QuadraticCombinatorialTest" time="0.002"/>
+  <testcase name="testLargeCoefficients()" classname="combinatorial.QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="testComplexToString()" classname="combinatorial.QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="testComplexRoots1()" classname="combinatorial.QuadraticCombinatorialTest" time="0.001"/>
+  <testcase name="testTWise3()" classname="combinatorial.QuadraticCombinatorialTest" time="0.004"/>
+  <testcase name="testDecimalCoefficients()" classname="combinatorial.QuadraticCombinatorialTest" time="0.003"/>
+  <testcase name="testDoubleRoot1()" classname="combinatorial.QuadraticCombinatorialTest" time="0.001"/>
+  <system-out><![CDATA[CASE_COUNT: testBCC = 7
+CASE_COUNT: testECC = 3
+CASE_COUNT: testPWC = 10
+CASE_COUNT: testACoC = 27
+CASE_COUNT: testLargeCoefficients = 1
+CASE_COUNT: testComplexToString = 2
+CASE_COUNT: testComplexRoots1 = 1
+CASE_COUNT: testTWise3 = 27
+CASE_COUNT: testDecimalCoefficients = 1
+CASE_COUNT: testDoubleRoot1 = 1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

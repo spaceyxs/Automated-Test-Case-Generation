@@ -4,7 +4,7 @@
 
 This directory contains the experimental measurements collected during the Automated Test Case Generation project.
 
-The measurements are organized into baseline, intermediate, and final phases.
+The measurements are organized into baseline, intermediate, and final phases. Reproduced baseline and final measurements are stored separately in the `reproducibility` directory.
 
 The original measurement files are preserved separately from the summarized experimental results.
 
@@ -15,6 +15,7 @@ The original measurement files are preserved separately from the summarized expe
 | Baseline | Measurements collected before test suite improvements | [Baseline README](baseline/README.md) |
 | Intermediate | Selected measurements collected during the improvement process | [Intermediate README](intermediate/README.md) |
 | Final | Measurements collected after test suite improvements | [Final README](final/README.md) |
+| Reproducibility | Reproduced baseline and final measurements | [Reproducibility README](reproducibility/README.md) |
 
 ## 2. Directory Structure
 
@@ -32,13 +33,27 @@ measurements/
 │   ├── README.md
 │   ├── jacoco/
 │   └── pit/
-└── final/
+|── final/
+|    ├── README.md
+|    ├── jacoco/
+|    ├── jacoco-sut-only/
+|    ├── pit/
+|    ├── counts/
+|    └── timing/
+└── reproducibility/
     ├── README.md
-    ├── jacoco/
-    ├── jacoco-sut-only/
-    ├── pit/
-    ├── counts/
-    └── timing/
+    ├── baseline/
+    │   ├── jacoco/
+    │   ├── jacoco-sut-only/
+    │   ├── pit/
+    │   ├── counts/
+    │   └── timing/
+    └── final/
+        ├── jacoco/
+        ├── jacoco-sut-only/
+        ├── pit/
+        ├── counts/
+        └── timing/
 ```
 
 ## 3. Experimental Data Sources
@@ -331,6 +346,7 @@ The complete HTML report directories should remain intact because the reports de
 |---|---|---|
 | Baseline | `baseline` | `f06ebcd` |
 | Final | `main` | `8d10fe8` |
+| Final reproducibility | `develop` | `c9a7b19` |
 
 The baseline branch preserves the original test suites.
 
@@ -354,4 +370,8 @@ Execution times are measured again using the provided script and may vary depend
 
 Use a separate working copy to avoid overwriting the original experimental data.
 
-Reproducibility verification is documented separately once the reproduction procedure has been completed.
+### Reproducibility Verification
+
+The baseline and final measurements were reproduced using a separate repository clone.
+
+The verification procedure, comparison results, and reproduced measurement files are available in the [Reproducibility README](reproducibility/README.md).

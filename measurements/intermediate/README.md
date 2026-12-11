@@ -23,3 +23,11 @@ were collected for these intermediate versions.
 - [Baseline Measurements](../baseline/README.md)
 - [Final Measurements](../final/README.md)
 - [Raw Data Documentation](../README.md)
+
+## Previous Final Version (final-v1)
+
+The directory final-v1/ keeps the measurements of the first final version
+(Git tag final-v1). In that version the quadratic combinatorial suite reached
+41/42 killed mutants only with five hand-written tests; the generated tests
+alone killed 29/42. The current final version (tag final-v2) reaches 41/42
+with generated tests only.

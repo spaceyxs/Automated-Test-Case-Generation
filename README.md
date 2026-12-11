@@ -175,6 +175,21 @@ The following combination criteria are supported:
 | 3-way Coverage | TWC (t = 3) | Both SUTs |
 | 4-way Coverage | TWC (t = 4) | Date Format Converter |
 
+Input models:
+
+| SUT | Characteristic | Values |
+|---|---|---|
+| Quadratic | a | -2, 0, 2 |
+| Quadratic | b | -4, 0, 4 |
+| Quadratic | c | -3, 0, 2 |
+| Date | year | 2023, 2024, 1900, 2000, abcd |
+| Date | month | 00, 01, 02, 04, 12, 13 |
+| Date | day | 00, 01, 28, 29, 30, 31, 32 |
+| Date | separator | -, / |
+
+When t equals the number of characteristics, t-wise coverage equals ACoC
+(3-wise for the quadratic solver, 4-wise for the date converter).
+
 The quadratic input model contains three parameters, while the date converter input model contains four parameters.
 
 The combination criteria operate on the defined input models rather than the entire domain of possible program inputs.
@@ -744,14 +759,14 @@ Execution counts refer to SUT calls rather than JUnit test methods.
 
 | Metric | Baseline | Final |
 |---|---:|---:|
-| Total SUT executions | 861 | 884 |
+| Total SUT executions | 861 | 1325 |
 | Covered branches | 14/18 | 18/18 |
 | Branch coverage reported by JaCoCo (%) | 77 | 100 |
 | Total mutants | 45 | 45 |
 | Killed mutants | 39 | 44 |
 | Mutation score (%) | 87 | 98 |
-| Mean execution time (ms) | 644.00 | 693.00 |
-| Standard deviation (ms) | 22.95 | 28.09 |
+| Mean execution time (ms) | 644.00 | 757.60 |
+| Standard deviation (ms) | 22.95 | 57.37 |
 | Timing repetitions | 5 | 5 |
 
 Table 1 summarizes the measurements obtained from the combined execution of all six test suites.
@@ -805,8 +820,8 @@ Separate Git branches are maintained to preserve the original and improved versi
 |---|---|
 | Original baseline checkpoint | `57bf5d2` |
 | Baseline with SUT-only coverage configuration | `f06ebcd` |
-| Final measurement checkpoint | `8d10fe8` |
-| Final reproducibility checkpoint | `c9a7b19` |
+| Previous final version (tag final-v1, kept as intermediate) | `de3d4e0` |
+| Final measurement checkpoint (tag final-v2) | `28c4e9f` |
 
 The original baseline checkpoint preserves the test suites and measurement configuration before improvements.
 

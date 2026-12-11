@@ -26,33 +26,33 @@ Coverage and mutation score percentages are reported as displayed by the measure
 
 | Technique | SUT Executions | Branch Coverage (%) | Mutation Score (%) | Killed Mutants |
 |---|---:|---:|---:|---:|
-| Combinatorial | 80 | 100 | 98 | 41/42 |
+| Combinatorial | 74 | 100 | 98 | 41/42 |
 | Category-Partition | 10 | 100 | 98 | 41/42 |
 | Metamorphic | 56 | 100 | 93 | 39/42 |
-| Combined | 146 | 100 | 98 | 41/42 |
+| Combined | 140 | 100 | 98 | 41/42 |
 
 ### Table 2. Date Format Converter — Final
 
 | Technique | SUT Executions | Branch Coverage (%) | Mutation Score (%) | Killed Mutants |
 |---|---:|---:|---:|---:|
-| Combinatorial | 673 | 100 | 100 | 3/3 |
+| Combinatorial | 1119 | 100 | 100 | 3/3 |
 | Category-Partition | 22 | 100 | 100 | 3/3 |
-| Metamorphic | 43 | 100 | 100 | 3/3 |
-| Combined | 738 | 100 | 100 | 3/3 |
+| Metamorphic | 44 | 100 | 100 | 3/3 |
+| Combined | 1185 | 100 | 100 | 3/3 |
 
 ### Table 3. Final Execution Time Statistics
 
 | Test Configuration | Runs | Mean (ms) | Std. Dev. (ms) | Min (ms) | Max (ms) |
 |---|---:|---:|---:|---:|---:|
-| Quadratic Combinatorial | 5 | 142.40 | 31.98 | 123 | 199 |
-| Quadratic Category-Partition | 5 | 84.00 | 18.48 | 71 | 116 |
-| Quadratic Metamorphic | 5 | 64.00 | 1.58 | 62 | 66 |
-| Date Combinatorial | 5 | 573.80 | 52.67 | 501 | 644 |
-| Date Category-Partition | 5 | 93.80 | 4.55 | 89 | 101 |
-| Date Metamorphic | 5 | 79.00 | 18.83 | 67 | 112 |
-| Quadratic Combined | 5 | 151.60 | 8.53 | 140 | 161 |
-| Date Combined | 5 | 739.60 | 94.80 | 623 | 834 |
-| All Combined | 5 | 693.00 | 28.09 | 670 | 726 |
+| Quadratic Combinatorial | 5 | 112.40 | 17.11 | 104 | 143 |
+| Quadratic Category-Partition | 5 | 65.20 | 2.86 | 61 | 69 |
+| Quadratic Metamorphic | 5 | 58.40 | 3.13 | 55 | 63 |
+| Date Combinatorial | 5 | 674.80 | 85.11 | 586 | 759 |
+| Date Category-Partition | 5 | 90.40 | 13.89 | 82 | 115 |
+| Date Metamorphic | 5 | 64.80 | 5.76 | 59 | 71 |
+| Quadratic Combined | 5 | 134.20 | 3.35 | 130 | 138 |
+| Date Combined | 5 | 705.20 | 147.01 | 633 | 968 |
+| All Combined | 5 | 757.60 | 57.37 | 684 | 823 |
 
 Each of the nine configurations was executed five times, resulting in 45 individual timing measurements.
 
@@ -64,14 +64,14 @@ Combined execution times were measured independently rather than calculated by a
 
 | Metric | Result |
 |---|---:|
-| Total SUT executions | 884 |
+| Total SUT executions | 1325 |
 | Covered branches | 18/18 |
 | Branch coverage reported by JaCoCo (%) | 100 |
 | Total generated mutants | 45 |
 | Killed mutants | 44 |
 | Mutation score (%) | 98 |
-| Mean execution time (ms) | 693.00 |
-| Sample standard deviation (ms) | 28.09 |
+| Mean execution time (ms) | 757.60 |
+| Sample standard deviation (ms) | 57.37 |
 | Timing repetitions | 5 |
 
 The individual branch coverage percentages refer to each corresponding SUT. The combined branch coverage of 18/18 refers to both SUTs together.

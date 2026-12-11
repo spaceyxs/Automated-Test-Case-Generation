@@ -50,11 +50,17 @@ measurements/
     │   ├── counts/
     │   └── timing/
     └── final/
-        ├── jacoco/
-        ├── jacoco-sut-only/
-        ├── pit/
-        ├── counts/
-        └── timing/
+    |    ├── jacoco/
+    |    ├── jacoco-sut-only/
+    |    ├── pit/
+    |    ├── counts/
+    |    └── timing/
+    └── final-v1/
+    |    ├── jacoco/
+    |    ├── jacoco-sut-only/
+    |    ├── pit/
+    |    ├── counts/
+    |    └── timing/
 ```
 
 ## 3. Experimental Data Sources
@@ -348,7 +354,7 @@ The complete HTML report directories should remain intact because the reports de
 | Baseline | `baseline` | `f06ebcd` |
 | Intermediate (final-v1) | tag `final-v1` | `de3d4e0` |
 | Final (final-v2) | `main` | `28c4e9f` |
-| Final reproducibility | `develop` | `<bu commit'in kodu>` |
+| Final reproducibility checkpoint | `<bu commit'in kodu>` |
 
 The baseline branch preserves the original test suites.
 

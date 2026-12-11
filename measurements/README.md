@@ -354,7 +354,7 @@ The complete HTML report directories should remain intact because the reports de
 | Baseline | `baseline` | `f06ebcd` |
 | Intermediate (final-v1) | tag `final-v1` | `de3d4e0` |
 | Final (final-v2) | `main` | `28c4e9f` |
-| Final reproducibility checkpoint | `<bu commit'in kodu>` |
+| Final reproducibility | `develop` | `ca89920` |
 
 The baseline branch preserves the original test suites.
 

@@ -8,7 +8,7 @@ This project evaluates and compares the effectiveness of three automated test ca
 
 The objective is to investigate how different test generation techniques perform in terms of structural coverage, fault detection, test execution counts, and execution time.
 
-Baseline measurements were collected before improving the test suites. Final measurements were then collected using the same measurement configurations to evaluate the effects of the improvements.
+Baseline measurements were collected before improving the test suites. An intermediate version (final-v1) was then reviewed and replaced by the final version, in which every combinatorial test is generated from the input model. Final measurements were collected using the same measurement configurations to evaluate the effects of the improvements.
 
 ### Systems Under Test (SUTs)
 
@@ -86,7 +86,8 @@ Automated-Test-Case-Generation/
 │   │   ├── counts/
 │   │   └── timing/
 │   ├── intermediate/
-│   │   ├── README.md
+|   |   ├── README.md
+│   │   ├── final-v1
 │   │   ├── jacoco/
 │   │   └── pit/
 │   ├── final/
@@ -99,7 +100,8 @@ Automated-Test-Case-Generation/
 │   └── reproducibility/
 │       ├── README.md
 │       ├── baseline/
-│       └── final/
+│       ├── final/
+|       └── final-v1
 ├── scripts/
 │   └── measure_execution_time.py
 ├── gradle/
@@ -828,6 +830,10 @@ The original baseline checkpoint preserves the test suites and measurement confi
 The later baseline checkpoint adds the optional SUT-only coverage configuration without changing the baseline test suites.
 
 The final measurement checkpoint identifies the improved test suites and collected experimental measurements.
+
+The previous final version (final-v1) is kept as an intermediate checkpoint; its
+quadratic combinatorial suite relied on five hand-written tests, which final-v2
+replaces with generated tests only.
 
 ## 14. Reproducing the Experiments
 

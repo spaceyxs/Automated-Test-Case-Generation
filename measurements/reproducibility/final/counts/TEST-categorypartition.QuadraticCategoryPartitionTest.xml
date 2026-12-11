@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="categorypartition.QuadraticCategoryPartitionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-10T01:07:41.296Z" hostname="Spacey" time="0.037">
+<testsuite name="categorypartition.QuadraticCategoryPartitionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-11T21:51:31.571Z" hostname="Spacey" time="0.039">
   <properties/>
   <testcase name="testTF1()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
   <testcase name="testTF2()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
-  <testcase name="testTF3()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
-  <testcase name="testTF4()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
-  <testcase name="testTF5()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF3()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF4()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF5()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.004"/>
   <testcase name="testTF6()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
-  <testcase name="testTF7()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.014"/>
-  <testcase name="testTF8()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF9()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
-  <testcase name="testTF10()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF7()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.015"/>
+  <testcase name="testTF8()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF9()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF10()" classname="categorypartition.QuadraticCategoryPartitionTest" time="0.003"/>
   <system-out><![CDATA[CASE_COUNT: testTF1 = 1
 CASE_COUNT: testTF2 = 1
 CASE_COUNT: testTF3 = 1

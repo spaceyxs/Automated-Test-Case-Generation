@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="combinatorial.DateCombinatorialTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-10T01:07:41.338Z" hostname="Spacey" time="0.488">
+  <properties/>
+  <testcase name="testEmptyInput()" classname="combinatorial.DateCombinatorialTest" time="0.002"/>
+  <testcase name="testBCC()" classname="combinatorial.DateCombinatorialTest" time="0.053"/>
+  <testcase name="testECC()" classname="combinatorial.DateCombinatorialTest" time="0.003"/>
+  <testcase name="testPWC()" classname="combinatorial.DateCombinatorialTest" time="0.049"/>
+  <testcase name="testACoC()" classname="combinatorial.DateCombinatorialTest" time="0.029"/>
+  <testcase name="testNullInput()" classname="combinatorial.DateCombinatorialTest" time="0.001"/>
+  <testcase name="testTWise3()" classname="combinatorial.DateCombinatorialTest" time="0.22"/>
+  <testcase name="testTWise4()" classname="combinatorial.DateCombinatorialTest" time="0.121"/>
+  <system-out><![CDATA[CASE_COUNT: testEmptyInput = 1
+CASE_COUNT: testBCC = 14
+CASE_COUNT: testECC = 5
+CASE_COUNT: testPWC = 27
+CASE_COUNT: testACoC = 250
+CASE_COUNT: testNullInput = 1
+CASE_COUNT: testTWise3 = 125
+CASE_COUNT: testTWise4 = 250
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

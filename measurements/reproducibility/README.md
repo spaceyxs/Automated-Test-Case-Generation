@@ -21,25 +21,32 @@ The baseline and final measurements were reproduced using a separate clone of th
 ## Repository Versions
 
 - Baseline: `baseline` branch, commit `f06ebcd`
-- Final: `develop` branch, commit `c9a7b19`
+- Final: `develop` branch, commit `62e3f8f` (tag final-v2)
+- Previous final (final-v1): commit `c9a7b19`, reproduced files in final-v1/
 
 ## Directory Structure
 
 ```text
 reproducibility/
-├── README.md
-├── baseline/
+|── README.md
+|── baseline/
 │   ├── counts/
 │   ├── jacoco/
 │   ├── jacoco-sut-only/
 │   ├── pit/
 │   └── timing/
-└── final/
-    ├── counts/
-    ├── jacoco/
-    ├── jacoco-sut-only/
-    ├── pit/
-    └── timing/
+|── final/
+|    ├── counts/
+|    ├── jacoco-sut-only/
+|    ├── jacoco/
+|    ├── pit/
+|    └── timing/
+|── final-v1/
+|    ├── counts/
+|    ├── jacoco-sut-only/
+|    ├── jacoco/
+|    ├── pit/
+|    └── timing/
 ```
 
 ## Verification Procedure

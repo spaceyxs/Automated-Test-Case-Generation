@@ -30,7 +30,8 @@ measurements/
 │   ├── counts/
 │   └── timing/
 ├── intermediate/
-│   ├── README.md
+|   ├── README.md
+│   ├── final-v1
 │   ├── jacoco/
 │   └── pit/
 |── final/
@@ -345,8 +346,9 @@ The complete HTML report directories should remain intact because the reports de
 | Measurement Version | Branch | Checkpoint |
 |---|---|---|
 | Baseline | `baseline` | `f06ebcd` |
-| Final | `main` | `8d10fe8` |
-| Final reproducibility | `develop` | `c9a7b19` |
+| Intermediate (final-v1) | tag `final-v1` | `de3d4e0` |
+| Final (final-v2) | `main` | `28c4e9f` |
+| Final reproducibility | `develop` | `<bu commit'in kodu>` |
 
 The baseline branch preserves the original test suites.
 

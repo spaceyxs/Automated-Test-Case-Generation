@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="metamorphic.QuadraticMetamorphicTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:59:26.760Z" hostname="Spacey" time="0.019">
+<testsuite name="metamorphic.QuadraticMetamorphicTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-11T21:30:25.434Z" hostname="Spacey" time="0.013">
   <properties/>
-  <testcase name="testMR1_DegenerateCoefficientScaling()" classname="metamorphic.QuadraticMetamorphicTest" time="0.006"/>
-  <testcase name="testMR2_RootScaling()" classname="metamorphic.QuadraticMetamorphicTest" time="0.002"/>
-  <testcase name="testMR1_CoefficientScaling()" classname="metamorphic.QuadraticMetamorphicTest" time="0.003"/>
-  <testcase name="testMR3_RootShifting()" classname="metamorphic.QuadraticMetamorphicTest" time="0.005"/>
+  <testcase name="testMR1_DegenerateCoefficientScaling()" classname="metamorphic.QuadraticMetamorphicTest" time="0.005"/>
+  <testcase name="testMR2_RootScaling()" classname="metamorphic.QuadraticMetamorphicTest" time="0.001"/>
+  <testcase name="testMR1_CoefficientScaling()" classname="metamorphic.QuadraticMetamorphicTest" time="0.002"/>
+  <testcase name="testMR3_RootShifting()" classname="metamorphic.QuadraticMetamorphicTest" time="0.003"/>
   <system-out><![CDATA[SEED_COUNT: testMR1_DegenerateCoefficientScaling = 2
 FOLLOW_UP_COUNT: testMR1_DegenerateCoefficientScaling = 6
 CASE_COUNT: testMR1_DegenerateCoefficientScaling = 8

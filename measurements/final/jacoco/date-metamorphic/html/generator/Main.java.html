@@ -19,9 +19,9 @@ import java.util.Set;
 <span class="nc" id="L19">        CombinatorialGenerator generator = new CombinatorialGenerator();</span>
 
 <span class="nc" id="L21">        List&lt;List&lt;String&gt;&gt; quadraticParams = List.of(</span>
-<span class="nc" id="L22">                List.of(&quot;-1&quot;, &quot;0&quot;, &quot;1&quot;), // a</span>
-<span class="nc" id="L23">                List.of(&quot;-2&quot;, &quot;0&quot;, &quot;2&quot;), // b</span>
-<span class="nc" id="L24">                List.of(&quot;-1&quot;, &quot;0&quot;, &quot;1&quot;) // c</span>
+<span class="nc" id="L22">                List.of(&quot;-2&quot;, &quot;0&quot;, &quot;2&quot;), // a negative, zero (linear), positive</span>
+<span class="nc" id="L23">                List.of(&quot;-4&quot;, &quot;0&quot;, &quot;4&quot;), // b negative, zero, positive</span>
+<span class="nc" id="L24">                List.of(&quot;-3&quot;, &quot;0&quot;, &quot;2&quot;) // c negative, zero, positive</span>
         );
 
 <span class="nc" id="L27">        List&lt;List&lt;String&gt;&gt; quadraticTests = generator.allCombinations(quadraticParams);</span>
@@ -41,9 +41,9 @@ import java.util.Set;
 <span class="nc" id="L41">        }</span>
 
 <span class="nc" id="L43">        List&lt;List&lt;String&gt;&gt; dateParams = List.of(</span>
-<span class="nc" id="L44">                List.of(&quot;1000&quot;, &quot;2023&quot;, &quot;2024&quot;, &quot;2099&quot;, &quot;abcd&quot;), // normal, leap, invalid</span>
-<span class="nc" id="L45">                List.of(&quot;00&quot;, &quot;01&quot;, &quot;02&quot;, &quot;04&quot;, &quot;13&quot;), // lower invalid, 31-day, February, 30-day, upper invalid</span>
-<span class="nc" id="L46">                List.of(&quot;00&quot;, &quot;01&quot;, &quot;29&quot;, &quot;30&quot;, &quot;31&quot;), // lower invalid, lower valid, leap bound, 30 day bound, 31d</span>
+<span class="nc" id="L44">                List.of(&quot;2023&quot;, &quot;2024&quot;,&quot;1900&quot;, &quot;2000&quot;, &quot;abcd&quot;), // not divisible by 4, divisible by 4, divisible by 100 not 400, divisible by 400, not a number</span>
+<span class="nc" id="L45">                List.of(&quot;00&quot;, &quot;01&quot;, &quot;02&quot;, &quot;04&quot;,&quot;12&quot;, &quot;13&quot;), // // off-point, on-point (31 day), February, 30 day, on-point, off-point</span>
+<span class="nc" id="L46">                List.of(&quot;00&quot;, &quot;01&quot;, &quot;28&quot;, &quot;29&quot;, &quot;30&quot;, &quot;31&quot;, &quot;32&quot;), // off-point, on-point, Feb non-leap end, leap day, 30-day end, 31-day end, off-point</span>
 <span class="nc" id="L47">                List.of(&quot;-&quot;, &quot;/&quot;)); // valid, invalid</span>
 
 <span class="nc" id="L49">        List&lt;List&lt;String&gt;&gt; dateTests = generator.allCombinations(dateParams);</span>
@@ -92,7 +92,7 @@ import java.util.Set;
 <span class="nc" id="L92">        }</span>
 
         // BCC
-<span class="nc" id="L95">        List&lt;List&lt;String&gt;&gt; quadraticTests3 = generator.baseChoice(quadraticParams, List.of(&quot;1&quot;, &quot;2&quot;, &quot;-1&quot;));</span>
+<span class="nc" id="L95">        List&lt;List&lt;String&gt;&gt; quadraticTests3 = generator.baseChoice(quadraticParams, List.of(&quot;2&quot;, &quot;4&quot;, &quot;-3&quot;));</span>
 <span class="nc" id="L96">        System.out.println(&quot;\n--- Quad BCC ---&quot;);</span>
 <span class="nc bnc" id="L97" title="All 2 branches missed.">        for (List&lt;String&gt; combination : quadraticTests3) {</span>
 <span class="nc" id="L98">            System.out.println(combination);</span>

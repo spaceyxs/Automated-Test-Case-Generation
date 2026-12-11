@@ -8,7 +8,7 @@ import java.time.format.DateTimeParseException;
 <span class="fc" id="L8">public class DateFormatConverter {</span>
 
     public String convert(String dateStr) {
-<span class="fc bfc" id="L11" title="All 4 branches covered.">        if (dateStr == null || !dateStr.matches(&quot;\\d{4}-\\d{2}-\\d{2}&quot;)) {</span>
+<span class="pc bpc" id="L11" title="1 of 4 branches missed.">        if (dateStr == null || !dateStr.matches(&quot;\\d{4}-\\d{2}-\\d{2}&quot;)) {</span>
 <span class="fc" id="L12">            throw new IllegalArgumentException(&quot;Invalid date format. Expected YYYY-MM-DD: &quot; + dateStr);</span>
         }
 

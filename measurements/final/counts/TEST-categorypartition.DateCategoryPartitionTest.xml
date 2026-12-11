@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="categorypartition.DateCategoryPartitionTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:59:25.873Z" hostname="Spacey" time="0.159">
+<testsuite name="categorypartition.DateCategoryPartitionTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-11T21:30:24.625Z" hostname="Spacey" time="0.118">
   <properties/>
-  <testcase name="testTF1()" classname="categorypartition.DateCategoryPartitionTest" time="0.064"/>
-  <testcase name="testTF2()" classname="categorypartition.DateCategoryPartitionTest" time="0.004"/>
+  <testcase name="testTF1()" classname="categorypartition.DateCategoryPartitionTest" time="0.049"/>
+  <testcase name="testTF2()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
   <testcase name="testTF3()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF4()" classname="categorypartition.DateCategoryPartitionTest" time="0.008"/>
-  <testcase name="testTF5()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF6()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF4()" classname="categorypartition.DateCategoryPartitionTest" time="0.006"/>
+  <testcase name="testTF5()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF6()" classname="categorypartition.DateCategoryPartitionTest" time="0.001"/>
   <testcase name="testTF7()" classname="categorypartition.DateCategoryPartitionTest" time="0.004"/>
-  <testcase name="testTF8()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
-  <testcase name="testTF9()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF10()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF11()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF12()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF13()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF14()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF15()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
+  <testcase name="testTF8()" classname="categorypartition.DateCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF9()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF10()" classname="categorypartition.DateCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF11()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF12()" classname="categorypartition.DateCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF13()" classname="categorypartition.DateCategoryPartitionTest" time="0.001"/>
+  <testcase name="testTF14()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
+  <testcase name="testTF15()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
   <testcase name="testTF16()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF17()" classname="categorypartition.DateCategoryPartitionTest" time="0.004"/>
+  <testcase name="testTF17()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
   <testcase name="testTF18()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
-  <testcase name="testTF19()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
+  <testcase name="testTF19()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
   <testcase name="testTF20()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
-  <testcase name="testTF21()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
+  <testcase name="testTF21()" classname="categorypartition.DateCategoryPartitionTest" time="0.002"/>
   <testcase name="testTF22()" classname="categorypartition.DateCategoryPartitionTest" time="0.003"/>
   <system-out><![CDATA[CASE_COUNT: testTF1 = 1
 CASE_COUNT: testTF2 = 1

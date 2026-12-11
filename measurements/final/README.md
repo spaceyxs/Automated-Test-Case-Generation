@@ -8,7 +8,7 @@ This directory contains the experimental measurements collected after the test s
 
 | Version | Git Commit |
 |---|---|
-| Final measurement checkpoint | `8d10fe8` |
+| Final measurement checkpoint (tag final-v2) | `28c4e9f` |
 
 The improved test suites and collected experimental measurements are available on the `main` branch.
 

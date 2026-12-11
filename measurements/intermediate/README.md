@@ -16,7 +16,8 @@ These measurements document selected intermediate stages
 between the baseline and final test suite versions.
 
 No separate execution time or execution count measurements
-were collected for these intermediate versions.
+were collected for the V1 suites above. The final-v1 directory
+contains the complete measurement set of the previous final version.
 
 ## Related Measurements
 

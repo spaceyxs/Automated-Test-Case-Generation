@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="metamorphic.DateMetamorphicTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:59:26.734Z" hostname="Spacey" time="0.023">
+  <properties/>
+  <testcase name="testMR5LeapDayToNonLeapYear()" classname="metamorphic.DateMetamorphicTest" time="0.005"/>
+  <testcase name="testMR3Month()" classname="metamorphic.DateMetamorphicTest" time="0.005"/>
+  <testcase name="testM4InvalidFormat()" classname="metamorphic.DateMetamorphicTest" time="0.003"/>
+  <testcase name="testMR1Year()" classname="metamorphic.DateMetamorphicTest" time="0.003"/>
+  <testcase name="testMR2Day()" classname="metamorphic.DateMetamorphicTest" time="0.003"/>
+  <system-out><![CDATA[SEED_COUNT: testMR5LeapDayToNonLeapYear = 1
+FOLLOW_UP_COUNT: testMR5LeapDayToNonLeapYear = 3
+SKIPPED_COUNT: testMR5LeapDayToNonLeapYear = 0
+CASE_COUNT: testMR5LeapDayToNonLeapYear = 4
+SEED_COUNT: testMR3Month = 3
+FOLLOW_UP_COUNT: testMR3Month = 6
+SKIPPED_COUNT: testMR3Month = 3
+CASE_COUNT: testMR3Month = 9
+SEED_COUNT: testM4InvalidFormat = 3
+FOLLOW_UP_COUNT: testM4InvalidFormat = 4
+SKIPPED_COUNT: testM4InvalidFormat = 0
+CASE_COUNT: testM4InvalidFormat = 7
+SEED_COUNT: testMR1Year = 3
+FOLLOW_UP_COUNT: testMR1Year = 9
+SKIPPED_COUNT: testMR1Year = 0
+CASE_COUNT: testMR1Year = 12
+SEED_COUNT: testMR2Day = 3
+FOLLOW_UP_COUNT: testMR2Day = 8
+SKIPPED_COUNT: testMR2Day = 1
+CASE_COUNT: testMR2Day = 11
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -19,9 +19,9 @@ public class Main {
         CombinatorialGenerator generator = new CombinatorialGenerator();
 
         List<List<String>> quadraticParams = List.of(
-                List.of("-1", "0", "1"), // a
-                List.of("-2", "0", "2"), // b
-                List.of("-1", "0", "1") // c
+                List.of("-2", "0", "2"), // a negative, zero (linear), positive
+                List.of("-4", "0", "4"), // b negative, zero, positive
+                List.of("-3", "0", "2") // c negative, zero, positive
         );
 
         List<List<String>> quadraticTests = generator.allCombinations(quadraticParams);
@@ -41,9 +41,9 @@ public class Main {
         }
 
         List<List<String>> dateParams = List.of(
-                List.of("1000", "2023", "2024", "2099", "abcd"), // normal, leap, invalid
-                List.of("00", "01", "02", "04", "13"), // lower invalid, 31-day, February, 30-day, upper invalid
-                List.of("00", "01", "29", "30", "31"), // lower invalid, lower valid, leap bound, 30 day bound, 31d
+                List.of("2023", "2024","1900", "2000", "abcd"), // not divisible by 4, divisible by 4, divisible by 100 not 400, divisible by 400, not a number
+                List.of("00", "01", "02", "04","12", "13"), // // off-point, on-point (31 day), February, 30 day, on-point, off-point
+                List.of("00", "01", "28", "29", "30", "31", "32"), // off-point, on-point, Feb non-leap end, leap day, 30-day end, 31-day end, off-point
                 List.of("-", "/")); // valid, invalid
 
         List<List<String>> dateTests = generator.allCombinations(dateParams);
@@ -92,7 +92,7 @@ public class Main {
         }
 
         // BCC
-        List<List<String>> quadraticTests3 = generator.baseChoice(quadraticParams, List.of("1", "2", "-1"));
+        List<List<String>> quadraticTests3 = generator.baseChoice(quadraticParams, List.of("2", "4", "-3"));
         System.out.println("\n--- Quad BCC ---");
         for (List<String> combination : quadraticTests3) {
             System.out.println(combination);

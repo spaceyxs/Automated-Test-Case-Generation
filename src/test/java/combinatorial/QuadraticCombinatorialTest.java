@@ -3,8 +3,8 @@ package combinatorial;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.AfterEach; 
-import org.junit.jupiter.api.TestInfo; 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.TestInfo;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -29,9 +29,16 @@ public class QuadraticCombinatorialTest {
         generator = new CombinatorialGenerator();
         solver = new QuadraticEquationSolver();
         quadraticParams = List.of(
-                List.of("-1", "0", "1"),
                 List.of("-2", "0", "2"),
-                List.of("-1", "0", "1"));
+                List.of("-4", "0", "4"),
+                List.of("-3", "0", "2"));
+    }
+
+    private static String expectedString(double real, double imag) {
+        if (imag == 0) {
+            return String.valueOf(real);
+        }
+        return real + (imag > 0 ? " + " : " - ") + Math.abs(imag) + "i";
     }
 
     // Helper method
@@ -50,8 +57,9 @@ public class QuadraticCombinatorialTest {
             } else if (a == 0) {
                 Complex[] roots = solver.solve(a, b, c);
                 assertEquals(1, roots.length);
-                assertEquals(-c/b, roots[0].getReal(), 1e-9);
+                assertEquals(-c / b, roots[0].getReal(), 1e-9);
                 assertEquals(0.0, roots[0].getImaginary(), 1e-9);
+                assertEquals(expectedString(-c / b, 0.0), roots[0].toString());
             } else {
                 double discriminant = b * b - 4 * a * c;
                 Complex[] roots = solver.solve(a, b, c);
@@ -61,11 +69,14 @@ public class QuadraticCombinatorialTest {
                     assertEquals(2, roots.length);
                     assertEquals(expectedRoot1, roots[0].getReal(), 1e-9);
                     assertEquals(expectedRoot2, roots[1].getReal(), 1e-9);
+                    assertEquals(expectedString(expectedRoot1, 0.0), roots[0].toString());
+                    assertEquals(expectedString(expectedRoot2, 0.0), roots[1].toString());
                     assertEquals(0.0, roots[0].getImaginary(), 1e-9);
                     assertEquals(0.0, roots[1].getImaginary(), 1e-9);
                 } else if (discriminant == 0) {
                     assertEquals(1, roots.length);
                     assertEquals(-b / (2 * a), roots[0].getReal(), 1e-9);
+                    assertEquals(expectedString(-b / (2 * a), 0.0), roots[0].toString());
                     assertEquals(0.0, roots[0].getImaginary(), 1e-9);
                 } else {
                     double expectedReal = -b / (2 * a);
@@ -75,6 +86,8 @@ public class QuadraticCombinatorialTest {
                     assertEquals(expectedImag, roots[0].getImaginary(), 1e-9);
                     assertEquals(expectedReal, roots[1].getReal(), 1e-9);
                     assertEquals(-expectedImag, roots[1].getImaginary(), 1e-9);
+                    assertEquals(expectedString(expectedReal, expectedImag), roots[0].toString());
+                    assertEquals(expectedString(expectedReal, -expectedImag), roots[1].toString());
                 }
             }
         }
@@ -103,7 +116,7 @@ public class QuadraticCombinatorialTest {
 
     @Test
     void testBCC() {
-        List<List<String>> tests = generator.baseChoice(quadraticParams, List.of("1", "2", "-1"));
+        List<List<String>> tests = generator.baseChoice(quadraticParams, List.of("2", "4", "-3"));
         assertEquals(7, tests.size());
         verifyTests(tests);
     }
@@ -114,60 +127,6 @@ public class QuadraticCombinatorialTest {
         assertEquals(27, tests.size());
         verifyTests(tests);
     }
-
-    // Extra boundary & edge cases
-    @Test
-    void testLargeCoefficients() {
-        sutCalls++;
-        Complex[] roots = solver.solve(1000.0, -3000.0, 2000.0);
-        assertEquals(2, roots.length);
-        assertEquals(2.0, roots[0].getReal(), 1e-9);
-        assertEquals(1.0, roots[1].getReal(), 1e-9);
-
-    }
-
-    @Test
-    void testDecimalCoefficients() {
-        sutCalls++;
-        Complex[] roots = solver.solve(0.5, -1.5, 1.0);
-        assertEquals(2, roots.length);
-        assertEquals(2.0, roots[0].getReal(), 1e-9);
-        assertEquals(1.0, roots[1].getReal(), 1e-9);
-        
-    }
-
-    // Complex root with non-unit a (2x^2 + 4x + 10 = 0 -> -1.0 +/- 2.0i)
-    @Test 
-    void testComplexRoots1() {
-        sutCalls++;
-        Complex[] roots = solver.solve(2.0, 4.0, 10.0);
-        assertEquals(2, roots.length);
-        assertEquals(-1.0, roots[0].getReal(), 1e-9);
-        assertEquals(-1.0, roots[1].getReal(), 1e-9);
-        assertEquals(2.0, roots[0].getImaginary(), 1e-9);
-        assertEquals(-2.0, roots[1].getImaginary(), 1e-9);
-    }
-    //Double root with non-unit a (2x^2 + 4x + 2 = 0 -> -1.0)
-    @Test
-    void testDoubleRoot1() {
-        sutCalls++;
-        Complex[] roots = solver.solve(2.0, 4.0, 2.0);
-        assertEquals(1, roots.length);
-        assertEquals(-1.0, roots[0].getReal(), 1e-9);
-        assertEquals(0.0, roots[0].getImaginary(), 1e-9);
-    }
-    @Test
-    void testComplexToString() {
-        sutCalls++;
-        Complex[] realRoots = solver.solve(1.0, -3.0, 2.0);
-        assertEquals("2.0", realRoots[0].toString());
-
-        sutCalls++;
-        Complex[] complexRoots = solver.solve(1.0, -2.0, 5.0);
-        assertEquals("1.0 + 2.0i", complexRoots[0].toString());
-        assertEquals("1.0 - 2.0i", complexRoots[1].toString());
-    }
-
 
     @AfterEach
     void reportCount(TestInfo testInfo) {

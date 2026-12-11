@@ -87,7 +87,7 @@ public class QuadraticCategoryPartitionTest {
         assertEquals(0.0, roots[0].getImaginary(), DELTA);
     }
 
-    // TF7: a>0, delta < 0, -> 2x^2 + 4x + 10 = 0. 2 complex roots (1.0 +/-2.0i)
+    // TF7: a>0, delta < 0, -> 2x^2 + 4x + 10 = 0. 2 complex roots (-1.0 +/-2.0i)
     @Test
     void testTF7() {
         sutCalls++;

@@ -8,9 +8,6 @@ import org.junit.jupiter.api.TestInfo;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import generator.CombinatorialGenerator;
@@ -30,10 +27,9 @@ public class DateCombinatorialTest {
         generator = new CombinatorialGenerator();
         converter = new DateFormatConverter();
         dateParams = List.of(
-                List.of("1000", "2023", "2024", "2099", "abcd"), // lower bound, normal, leap, future, invalid
-                List.of("00", "01", "02", "04", "13"), // lower invalid, 31-day, February, 30-day, upper invalid
-                List.of("00", "01", "29", "30", "31"), // lower invalid, lower valid, leap bound, 30 day bound, 31d
-                                                       // bound
+                List.of("2023", "2024", "1900", "2000", "abcd"),
+                List.of("00", "01", "02", "04", "12", "13"),
+                List.of("00", "01", "28", "29", "30", "31", "32"),
                 List.of("-", "/")); // valid, invalid
     }
 
@@ -43,7 +39,7 @@ public class DateCombinatorialTest {
             sutCalls++;
             String dateStr = combo.get(0) + combo.get(3) + combo.get(1) + combo.get(3) + combo.get(2);
 
-            if (isValidDate(dateStr)) {
+            if (expectedValid(combo.get(0), combo.get(1), combo.get(2), combo.get(3))) {
                 String expected = combo.get(2) + "/" + combo.get(1) + "/" + combo.get(0);
                 assertEquals(expected, converter.convert(dateStr));
             } else {
@@ -52,64 +48,91 @@ public class DateCombinatorialTest {
         }
     }
 
-    private boolean isValidDate(String dateStr) {
-        if (!dateStr.matches("\\d{4}-\\d{2}-\\d{2}")) {
-            return false;
+    private static boolean isLeap(int year) {
+        return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    }
+
+    private static int daysInMonth(int month, int year) {
+        switch (month) {
+            case 2:
+                return isLeap(year) ? 29 : 28;
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                return 30;
+            default:
+                return 31;
         }
-        try {
-            LocalDate.parse(dateStr);
-            return true;
-        } catch (DateTimeParseException e) {
-            return false;
+    }
+
+    private static boolean isDigits(String s) {
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) < '0' || s.charAt(i) > '9')
+                return false;
         }
+        return !s.isEmpty();
+    }
+
+    private static boolean expectedValid(String year, String month, String day, String sep) {
+        if (!sep.equals("-") || !isDigits(year))
+            return false;
+        int y = Integer.parseInt(year);
+        int m = Integer.parseInt(month);
+        int d = Integer.parseInt(day);
+        if (m < 1 || m > 12)
+            return false;
+        return d >= 1 && d <= daysInMonth(m, y);
     }
 
     @Test
     void testACoC() {
         List<List<String>> tests = generator.allCombinations(dateParams);
-        assertEquals(250, tests.size());
+        assertEquals(420, tests.size());
         verifyTests(tests);
     }
 
     @Test
     void testECC() {
         List<List<String>> tests = generator.eachChoice(dateParams);
-        assertEquals(5, tests.size());
+        assertEquals(7, tests.size());
         verifyTests(tests);
     }
 
     @Test
     void testPWC() {
         List<List<String>> tests = generator.pairwise(dateParams);
-        assertTrue(tests.size() > 0 && tests.size() < 250);
+        assertTrue(tests.size() > 0 && tests.size() < 420);
         verifyTests(tests);
     }
 
     @Test
     void testBCC() {
         List<List<String>> tests = generator.baseChoice(dateParams, List.of("2023", "04", "30", "-"));
-        assertEquals(14, tests.size());
+        assertEquals(17, tests.size());
         verifyTests(tests);
     }
 
     @Test
     void testTWise3() {
         List<List<String>> tests = generator.tWise(dateParams, 3);
-        assertTrue(tests.size() > 9 && tests.size() < 250);
+        assertTrue(tests.size() > 9 && tests.size() < 420);
         verifyTests(tests);
     }
 
     @Test
     void testTWise4() {
         List<List<String>> tests = generator.tWise(dateParams, 4);
-        assertEquals(250, tests.size());
+        assertEquals(420, tests.size());
         verifyTests(tests);
     }
 
     @Test
     void testNullInput() {
         sutCalls++;
-        assertThrows(IllegalArgumentException.class, () -> converter.convert(null));
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> converter.convert(null));
+        assertTrue(exception.getMessage().contains("Invalid date format"));
     }
 
     @Test
@@ -118,7 +141,6 @@ public class DateCombinatorialTest {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> converter.convert(""));
         assertTrue(exception.getMessage().contains("Invalid date format"));
     }
-    
 
     @AfterEach
     void reportCount(TestInfo testInfo) {

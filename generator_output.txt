@@ -1,0 +1,616 @@
+For a=-2.0, b=-4.0, c=-3.0 => Roots: [-1.0 - 0.7071067811865476i, -1.0 + 0.7071067811865476i]
+For a=-2.0, b=-4.0, c=0.0 => Roots: [-2.0, -0.0]
+For a=-2.0, b=-4.0, c=2.0 => Roots: [-2.414213562373095, 0.41421356237309515]
+For a=-2.0, b=0.0, c=-3.0 => Roots: [0.0 - 1.224744871391589i, 0.0 + 1.224744871391589i]
+For a=-2.0, b=0.0, c=0.0 => Roots: [0.0]
+For a=-2.0, b=0.0, c=2.0 => Roots: [-1.0, 1.0]
+For a=-2.0, b=4.0, c=-3.0 => Roots: [1.0 - 0.7071067811865476i, 1.0 + 0.7071067811865476i]
+For a=-2.0, b=4.0, c=0.0 => Roots: [-0.0, 2.0]
+For a=-2.0, b=4.0, c=2.0 => Roots: [-0.41421356237309515, 2.414213562373095]
+For a=0.0, b=-4.0, c=-3.0 => Roots: [-0.75]
+For a=0.0, b=-4.0, c=0.0 => Roots: [0.0]
+For a=0.0, b=-4.0, c=2.0 => Roots: [0.5]
+For a=0.0, b=0.0, c=-3.0 => Roots: []
+For combination [0, 0, 0] => Infinite solutions 
+For a=0.0, b=0.0, c=2.0 => Roots: []
+For a=0.0, b=4.0, c=-3.0 => Roots: [0.75]
+For a=0.0, b=4.0, c=0.0 => Roots: [-0.0]
+For a=0.0, b=4.0, c=2.0 => Roots: [-0.5]
+For a=2.0, b=-4.0, c=-3.0 => Roots: [2.58113883008419, -0.5811388300841898]
+For a=2.0, b=-4.0, c=0.0 => Roots: [2.0, 0.0]
+For a=2.0, b=-4.0, c=2.0 => Roots: [1.0]
+For a=2.0, b=0.0, c=-3.0 => Roots: [1.224744871391589, -1.224744871391589]
+For a=2.0, b=0.0, c=0.0 => Roots: [-0.0]
+For a=2.0, b=0.0, c=2.0 => Roots: [-0.0 + 1.0i, -0.0 - 1.0i]
+For a=2.0, b=4.0, c=-3.0 => Roots: [0.5811388300841898, -2.58113883008419]
+For a=2.0, b=4.0, c=0.0 => Roots: [0.0, -2.0]
+For a=2.0, b=4.0, c=2.0 => Roots: [-1.0]
+Error converting date '2023-00-00': Invalid calendar date: 2023-00-00
+Error converting date '2023/00/00': Invalid date format. Expected YYYY-MM-DD: 2023/00/00
+Error converting date '2023-00-01': Invalid calendar date: 2023-00-01
+Error converting date '2023/00/01': Invalid date format. Expected YYYY-MM-DD: 2023/00/01
+Error converting date '2023-00-28': Invalid calendar date: 2023-00-28
+Error converting date '2023/00/28': Invalid date format. Expected YYYY-MM-DD: 2023/00/28
+Error converting date '2023-00-29': Invalid calendar date: 2023-00-29
+Error converting date '2023/00/29': Invalid date format. Expected YYYY-MM-DD: 2023/00/29
+Error converting date '2023-00-30': Invalid calendar date: 2023-00-30
+Error converting date '2023/00/30': Invalid date format. Expected YYYY-MM-DD: 2023/00/30
+Error converting date '2023-00-31': Invalid calendar date: 2023-00-31
+Error converting date '2023/00/31': Invalid date format. Expected YYYY-MM-DD: 2023/00/31
+Error converting date '2023-00-32': Invalid calendar date: 2023-00-32
+Error converting date '2023/00/32': Invalid date format. Expected YYYY-MM-DD: 2023/00/32
+Error converting date '2023-01-00': Invalid calendar date: 2023-01-00
+Error converting date '2023/01/00': Invalid date format. Expected YYYY-MM-DD: 2023/01/00
+Converted date: 01/01/2023
+Error converting date '2023/01/01': Invalid date format. Expected YYYY-MM-DD: 2023/01/01
+Converted date: 28/01/2023
+Error converting date '2023/01/28': Invalid date format. Expected YYYY-MM-DD: 2023/01/28
+Converted date: 29/01/2023
+Error converting date '2023/01/29': Invalid date format. Expected YYYY-MM-DD: 2023/01/29
+Converted date: 30/01/2023
+Error converting date '2023/01/30': Invalid date format. Expected YYYY-MM-DD: 2023/01/30
+Converted date: 31/01/2023
+Error converting date '2023/01/31': Invalid date format. Expected YYYY-MM-DD: 2023/01/31
+Error converting date '2023-01-32': Invalid calendar date: 2023-01-32
+Error converting date '2023/01/32': Invalid date format. Expected YYYY-MM-DD: 2023/01/32
+Error converting date '2023-02-00': Invalid calendar date: 2023-02-00
+Error converting date '2023/02/00': Invalid date format. Expected YYYY-MM-DD: 2023/02/00
+Converted date: 01/02/2023
+Error converting date '2023/02/01': Invalid date format. Expected YYYY-MM-DD: 2023/02/01
+Converted date: 28/02/2023
+Error converting date '2023/02/28': Invalid date format. Expected YYYY-MM-DD: 2023/02/28
+Error converting date '2023-02-29': Invalid calendar date: 2023-02-29
+Error converting date '2023/02/29': Invalid date format. Expected YYYY-MM-DD: 2023/02/29
+Error converting date '2023-02-30': Invalid calendar date: 2023-02-30
+Error converting date '2023/02/30': Invalid date format. Expected YYYY-MM-DD: 2023/02/30
+Error converting date '2023-02-31': Invalid calendar date: 2023-02-31
+Error converting date '2023/02/31': Invalid date format. Expected YYYY-MM-DD: 2023/02/31
+Error converting date '2023-02-32': Invalid calendar date: 2023-02-32
+Error converting date '2023/02/32': Invalid date format. Expected YYYY-MM-DD: 2023/02/32
+Error converting date '2023-04-00': Invalid calendar date: 2023-04-00
+Error converting date '2023/04/00': Invalid date format. Expected YYYY-MM-DD: 2023/04/00
+Converted date: 01/04/2023
+Error converting date '2023/04/01': Invalid date format. Expected YYYY-MM-DD: 2023/04/01
+Converted date: 28/04/2023
+Error converting date '2023/04/28': Invalid date format. Expected YYYY-MM-DD: 2023/04/28
+Converted date: 29/04/2023
+Error converting date '2023/04/29': Invalid date format. Expected YYYY-MM-DD: 2023/04/29
+Converted date: 30/04/2023
+Error converting date '2023/04/30': Invalid date format. Expected YYYY-MM-DD: 2023/04/30
+Error converting date '2023-04-31': Invalid calendar date: 2023-04-31
+Error converting date '2023/04/31': Invalid date format. Expected YYYY-MM-DD: 2023/04/31
+Error converting date '2023-04-32': Invalid calendar date: 2023-04-32
+Error converting date '2023/04/32': Invalid date format. Expected YYYY-MM-DD: 2023/04/32
+Error converting date '2023-12-00': Invalid calendar date: 2023-12-00
+Error converting date '2023/12/00': Invalid date format. Expected YYYY-MM-DD: 2023/12/00
+Converted date: 01/12/2023
+Error converting date '2023/12/01': Invalid date format. Expected YYYY-MM-DD: 2023/12/01
+Converted date: 28/12/2023
+Error converting date '2023/12/28': Invalid date format. Expected YYYY-MM-DD: 2023/12/28
+Converted date: 29/12/2023
+Error converting date '2023/12/29': Invalid date format. Expected YYYY-MM-DD: 2023/12/29
+Converted date: 30/12/2023
+Error converting date '2023/12/30': Invalid date format. Expected YYYY-MM-DD: 2023/12/30
+Converted date: 31/12/2023
+Error converting date '2023/12/31': Invalid date format. Expected YYYY-MM-DD: 2023/12/31
+Error converting date '2023-12-32': Invalid calendar date: 2023-12-32
+Error converting date '2023/12/32': Invalid date format. Expected YYYY-MM-DD: 2023/12/32
+Error converting date '2023-13-00': Invalid calendar date: 2023-13-00
+Error converting date '2023/13/00': Invalid date format. Expected YYYY-MM-DD: 2023/13/00
+Error converting date '2023-13-01': Invalid calendar date: 2023-13-01
+Error converting date '2023/13/01': Invalid date format. Expected YYYY-MM-DD: 2023/13/01
+Error converting date '2023-13-28': Invalid calendar date: 2023-13-28
+Error converting date '2023/13/28': Invalid date format. Expected YYYY-MM-DD: 2023/13/28
+Error converting date '2023-13-29': Invalid calendar date: 2023-13-29
+Error converting date '2023/13/29': Invalid date format. Expected YYYY-MM-DD: 2023/13/29
+Error converting date '2023-13-30': Invalid calendar date: 2023-13-30
+Error converting date '2023/13/30': Invalid date format. Expected YYYY-MM-DD: 2023/13/30
+Error converting date '2023-13-31': Invalid calendar date: 2023-13-31
+Error converting date '2023/13/31': Invalid date format. Expected YYYY-MM-DD: 2023/13/31
+Error converting date '2023-13-32': Invalid calendar date: 2023-13-32
+Error converting date '2023/13/32': Invalid date format. Expected YYYY-MM-DD: 2023/13/32
+Error converting date '2024-00-00': Invalid calendar date: 2024-00-00
+Error converting date '2024/00/00': Invalid date format. Expected YYYY-MM-DD: 2024/00/00
+Error converting date '2024-00-01': Invalid calendar date: 2024-00-01
+Error converting date '2024/00/01': Invalid date format. Expected YYYY-MM-DD: 2024/00/01
+Error converting date '2024-00-28': Invalid calendar date: 2024-00-28
+Error converting date '2024/00/28': Invalid date format. Expected YYYY-MM-DD: 2024/00/28
+Error converting date '2024-00-29': Invalid calendar date: 2024-00-29
+Error converting date '2024/00/29': Invalid date format. Expected YYYY-MM-DD: 2024/00/29
+Error converting date '2024-00-30': Invalid calendar date: 2024-00-30
+Error converting date '2024/00/30': Invalid date format. Expected YYYY-MM-DD: 2024/00/30
+Error converting date '2024-00-31': Invalid calendar date: 2024-00-31
+Error converting date '2024/00/31': Invalid date format. Expected YYYY-MM-DD: 2024/00/31
+Error converting date '2024-00-32': Invalid calendar date: 2024-00-32
+Error converting date '2024/00/32': Invalid date format. Expected YYYY-MM-DD: 2024/00/32
+Error converting date '2024-01-00': Invalid calendar date: 2024-01-00
+Error converting date '2024/01/00': Invalid date format. Expected YYYY-MM-DD: 2024/01/00
+Converted date: 01/01/2024
+Error converting date '2024/01/01': Invalid date format. Expected YYYY-MM-DD: 2024/01/01
+Converted date: 28/01/2024
+Error converting date '2024/01/28': Invalid date format. Expected YYYY-MM-DD: 2024/01/28
+Converted date: 29/01/2024
+Error converting date '2024/01/29': Invalid date format. Expected YYYY-MM-DD: 2024/01/29
+Converted date: 30/01/2024
+Error converting date '2024/01/30': Invalid date format. Expected YYYY-MM-DD: 2024/01/30
+Converted date: 31/01/2024
+Error converting date '2024/01/31': Invalid date format. Expected YYYY-MM-DD: 2024/01/31
+Error converting date '2024-01-32': Invalid calendar date: 2024-01-32
+Error converting date '2024/01/32': Invalid date format. Expected YYYY-MM-DD: 2024/01/32
+Error converting date '2024-02-00': Invalid calendar date: 2024-02-00
+Error converting date '2024/02/00': Invalid date format. Expected YYYY-MM-DD: 2024/02/00
+Converted date: 01/02/2024
+Error converting date '2024/02/01': Invalid date format. Expected YYYY-MM-DD: 2024/02/01
+Converted date: 28/02/2024
+Error converting date '2024/02/28': Invalid date format. Expected YYYY-MM-DD: 2024/02/28
+Converted date: 29/02/2024
+Error converting date '2024/02/29': Invalid date format. Expected YYYY-MM-DD: 2024/02/29
+Error converting date '2024-02-30': Invalid calendar date: 2024-02-30
+Error converting date '2024/02/30': Invalid date format. Expected YYYY-MM-DD: 2024/02/30
+Error converting date '2024-02-31': Invalid calendar date: 2024-02-31
+Error converting date '2024/02/31': Invalid date format. Expected YYYY-MM-DD: 2024/02/31
+Error converting date '2024-02-32': Invalid calendar date: 2024-02-32
+Error converting date '2024/02/32': Invalid date format. Expected YYYY-MM-DD: 2024/02/32
+Error converting date '2024-04-00': Invalid calendar date: 2024-04-00
+Error converting date '2024/04/00': Invalid date format. Expected YYYY-MM-DD: 2024/04/00
+Converted date: 01/04/2024
+Error converting date '2024/04/01': Invalid date format. Expected YYYY-MM-DD: 2024/04/01
+Converted date: 28/04/2024
+Error converting date '2024/04/28': Invalid date format. Expected YYYY-MM-DD: 2024/04/28
+Converted date: 29/04/2024
+Error converting date '2024/04/29': Invalid date format. Expected YYYY-MM-DD: 2024/04/29
+Converted date: 30/04/2024
+Error converting date '2024/04/30': Invalid date format. Expected YYYY-MM-DD: 2024/04/30
+Error converting date '2024-04-31': Invalid calendar date: 2024-04-31
+Error converting date '2024/04/31': Invalid date format. Expected YYYY-MM-DD: 2024/04/31
+Error converting date '2024-04-32': Invalid calendar date: 2024-04-32
+Error converting date '2024/04/32': Invalid date format. Expected YYYY-MM-DD: 2024/04/32
+Error converting date '2024-12-00': Invalid calendar date: 2024-12-00
+Error converting date '2024/12/00': Invalid date format. Expected YYYY-MM-DD: 2024/12/00
+Converted date: 01/12/2024
+Error converting date '2024/12/01': Invalid date format. Expected YYYY-MM-DD: 2024/12/01
+Converted date: 28/12/2024
+Error converting date '2024/12/28': Invalid date format. Expected YYYY-MM-DD: 2024/12/28
+Converted date: 29/12/2024
+Error converting date '2024/12/29': Invalid date format. Expected YYYY-MM-DD: 2024/12/29
+Converted date: 30/12/2024
+Error converting date '2024/12/30': Invalid date format. Expected YYYY-MM-DD: 2024/12/30
+Converted date: 31/12/2024
+Error converting date '2024/12/31': Invalid date format. Expected YYYY-MM-DD: 2024/12/31
+Error converting date '2024-12-32': Invalid calendar date: 2024-12-32
+Error converting date '2024/12/32': Invalid date format. Expected YYYY-MM-DD: 2024/12/32
+Error converting date '2024-13-00': Invalid calendar date: 2024-13-00
+Error converting date '2024/13/00': Invalid date format. Expected YYYY-MM-DD: 2024/13/00
+Error converting date '2024-13-01': Invalid calendar date: 2024-13-01
+Error converting date '2024/13/01': Invalid date format. Expected YYYY-MM-DD: 2024/13/01
+Error converting date '2024-13-28': Invalid calendar date: 2024-13-28
+Error converting date '2024/13/28': Invalid date format. Expected YYYY-MM-DD: 2024/13/28
+Error converting date '2024-13-29': Invalid calendar date: 2024-13-29
+Error converting date '2024/13/29': Invalid date format. Expected YYYY-MM-DD: 2024/13/29
+Error converting date '2024-13-30': Invalid calendar date: 2024-13-30
+Error converting date '2024/13/30': Invalid date format. Expected YYYY-MM-DD: 2024/13/30
+Error converting date '2024-13-31': Invalid calendar date: 2024-13-31
+Error converting date '2024/13/31': Invalid date format. Expected YYYY-MM-DD: 2024/13/31
+Error converting date '2024-13-32': Invalid calendar date: 2024-13-32
+Error converting date '2024/13/32': Invalid date format. Expected YYYY-MM-DD: 2024/13/32
+Error converting date '1900-00-00': Invalid calendar date: 1900-00-00
+Error converting date '1900/00/00': Invalid date format. Expected YYYY-MM-DD: 1900/00/00
+Error converting date '1900-00-01': Invalid calendar date: 1900-00-01
+Error converting date '1900/00/01': Invalid date format. Expected YYYY-MM-DD: 1900/00/01
+Error converting date '1900-00-28': Invalid calendar date: 1900-00-28
+Error converting date '1900/00/28': Invalid date format. Expected YYYY-MM-DD: 1900/00/28
+Error converting date '1900-00-29': Invalid calendar date: 1900-00-29
+Error converting date '1900/00/29': Invalid date format. Expected YYYY-MM-DD: 1900/00/29
+Error converting date '1900-00-30': Invalid calendar date: 1900-00-30
+Error converting date '1900/00/30': Invalid date format. Expected YYYY-MM-DD: 1900/00/30
+Error converting date '1900-00-31': Invalid calendar date: 1900-00-31
+Error converting date '1900/00/31': Invalid date format. Expected YYYY-MM-DD: 1900/00/31
+Error converting date '1900-00-32': Invalid calendar date: 1900-00-32
+Error converting date '1900/00/32': Invalid date format. Expected YYYY-MM-DD: 1900/00/32
+Error converting date '1900-01-00': Invalid calendar date: 1900-01-00
+Error converting date '1900/01/00': Invalid date format. Expected YYYY-MM-DD: 1900/01/00
+Converted date: 01/01/1900
+Error converting date '1900/01/01': Invalid date format. Expected YYYY-MM-DD: 1900/01/01
+Converted date: 28/01/1900
+Error converting date '1900/01/28': Invalid date format. Expected YYYY-MM-DD: 1900/01/28
+Converted date: 29/01/1900
+Error converting date '1900/01/29': Invalid date format. Expected YYYY-MM-DD: 1900/01/29
+Converted date: 30/01/1900
+Error converting date '1900/01/30': Invalid date format. Expected YYYY-MM-DD: 1900/01/30
+Converted date: 31/01/1900
+Error converting date '1900/01/31': Invalid date format. Expected YYYY-MM-DD: 1900/01/31
+Error converting date '1900-01-32': Invalid calendar date: 1900-01-32
+Error converting date '1900/01/32': Invalid date format. Expected YYYY-MM-DD: 1900/01/32
+Error converting date '1900-02-00': Invalid calendar date: 1900-02-00
+Error converting date '1900/02/00': Invalid date format. Expected YYYY-MM-DD: 1900/02/00
+Converted date: 01/02/1900
+Error converting date '1900/02/01': Invalid date format. Expected YYYY-MM-DD: 1900/02/01
+Converted date: 28/02/1900
+Error converting date '1900/02/28': Invalid date format. Expected YYYY-MM-DD: 1900/02/28
+Error converting date '1900-02-29': Invalid calendar date: 1900-02-29
+Error converting date '1900/02/29': Invalid date format. Expected YYYY-MM-DD: 1900/02/29
+Error converting date '1900-02-30': Invalid calendar date: 1900-02-30
+Error converting date '1900/02/30': Invalid date format. Expected YYYY-MM-DD: 1900/02/30
+Error converting date '1900-02-31': Invalid calendar date: 1900-02-31
+Error converting date '1900/02/31': Invalid date format. Expected YYYY-MM-DD: 1900/02/31
+Error converting date '1900-02-32': Invalid calendar date: 1900-02-32
+Error converting date '1900/02/32': Invalid date format. Expected YYYY-MM-DD: 1900/02/32
+Error converting date '1900-04-00': Invalid calendar date: 1900-04-00
+Error converting date '1900/04/00': Invalid date format. Expected YYYY-MM-DD: 1900/04/00
+Converted date: 01/04/1900
+Error converting date '1900/04/01': Invalid date format. Expected YYYY-MM-DD: 1900/04/01
+Converted date: 28/04/1900
+Error converting date '1900/04/28': Invalid date format. Expected YYYY-MM-DD: 1900/04/28
+Converted date: 29/04/1900
+Error converting date '1900/04/29': Invalid date format. Expected YYYY-MM-DD: 1900/04/29
+Converted date: 30/04/1900
+Error converting date '1900/04/30': Invalid date format. Expected YYYY-MM-DD: 1900/04/30
+Error converting date '1900-04-31': Invalid calendar date: 1900-04-31
+Error converting date '1900/04/31': Invalid date format. Expected YYYY-MM-DD: 1900/04/31
+Error converting date '1900-04-32': Invalid calendar date: 1900-04-32
+Error converting date '1900/04/32': Invalid date format. Expected YYYY-MM-DD: 1900/04/32
+Error converting date '1900-12-00': Invalid calendar date: 1900-12-00
+Error converting date '1900/12/00': Invalid date format. Expected YYYY-MM-DD: 1900/12/00
+Converted date: 01/12/1900
+Error converting date '1900/12/01': Invalid date format. Expected YYYY-MM-DD: 1900/12/01
+Converted date: 28/12/1900
+Error converting date '1900/12/28': Invalid date format. Expected YYYY-MM-DD: 1900/12/28
+Converted date: 29/12/1900
+Error converting date '1900/12/29': Invalid date format. Expected YYYY-MM-DD: 1900/12/29
+Converted date: 30/12/1900
+Error converting date '1900/12/30': Invalid date format. Expected YYYY-MM-DD: 1900/12/30
+Converted date: 31/12/1900
+Error converting date '1900/12/31': Invalid date format. Expected YYYY-MM-DD: 1900/12/31
+Error converting date '1900-12-32': Invalid calendar date: 1900-12-32
+Error converting date '1900/12/32': Invalid date format. Expected YYYY-MM-DD: 1900/12/32
+Error converting date '1900-13-00': Invalid calendar date: 1900-13-00
+Error converting date '1900/13/00': Invalid date format. Expected YYYY-MM-DD: 1900/13/00
+Error converting date '1900-13-01': Invalid calendar date: 1900-13-01
+Error converting date '1900/13/01': Invalid date format. Expected YYYY-MM-DD: 1900/13/01
+Error converting date '1900-13-28': Invalid calendar date: 1900-13-28
+Error converting date '1900/13/28': Invalid date format. Expected YYYY-MM-DD: 1900/13/28
+Error converting date '1900-13-29': Invalid calendar date: 1900-13-29
+Error converting date '1900/13/29': Invalid date format. Expected YYYY-MM-DD: 1900/13/29
+Error converting date '1900-13-30': Invalid calendar date: 1900-13-30
+Error converting date '1900/13/30': Invalid date format. Expected YYYY-MM-DD: 1900/13/30
+Error converting date '1900-13-31': Invalid calendar date: 1900-13-31
+Error converting date '1900/13/31': Invalid date format. Expected YYYY-MM-DD: 1900/13/31
+Error converting date '1900-13-32': Invalid calendar date: 1900-13-32
+Error converting date '1900/13/32': Invalid date format. Expected YYYY-MM-DD: 1900/13/32
+Error converting date '2000-00-00': Invalid calendar date: 2000-00-00
+Error converting date '2000/00/00': Invalid date format. Expected YYYY-MM-DD: 2000/00/00
+Error converting date '2000-00-01': Invalid calendar date: 2000-00-01
+Error converting date '2000/00/01': Invalid date format. Expected YYYY-MM-DD: 2000/00/01
+Error converting date '2000-00-28': Invalid calendar date: 2000-00-28
+Error converting date '2000/00/28': Invalid date format. Expected YYYY-MM-DD: 2000/00/28
+Error converting date '2000-00-29': Invalid calendar date: 2000-00-29
+Error converting date '2000/00/29': Invalid date format. Expected YYYY-MM-DD: 2000/00/29
+Error converting date '2000-00-30': Invalid calendar date: 2000-00-30
+Error converting date '2000/00/30': Invalid date format. Expected YYYY-MM-DD: 2000/00/30
+Error converting date '2000-00-31': Invalid calendar date: 2000-00-31
+Error converting date '2000/00/31': Invalid date format. Expected YYYY-MM-DD: 2000/00/31
+Error converting date '2000-00-32': Invalid calendar date: 2000-00-32
+Error converting date '2000/00/32': Invalid date format. Expected YYYY-MM-DD: 2000/00/32
+Error converting date '2000-01-00': Invalid calendar date: 2000-01-00
+Error converting date '2000/01/00': Invalid date format. Expected YYYY-MM-DD: 2000/01/00
+Converted date: 01/01/2000
+Error converting date '2000/01/01': Invalid date format. Expected YYYY-MM-DD: 2000/01/01
+Converted date: 28/01/2000
+Error converting date '2000/01/28': Invalid date format. Expected YYYY-MM-DD: 2000/01/28
+Converted date: 29/01/2000
+Error converting date '2000/01/29': Invalid date format. Expected YYYY-MM-DD: 2000/01/29
+Converted date: 30/01/2000
+Error converting date '2000/01/30': Invalid date format. Expected YYYY-MM-DD: 2000/01/30
+Converted date: 31/01/2000
+Error converting date '2000/01/31': Invalid date format. Expected YYYY-MM-DD: 2000/01/31
+Error converting date '2000-01-32': Invalid calendar date: 2000-01-32
+Error converting date '2000/01/32': Invalid date format. Expected YYYY-MM-DD: 2000/01/32
+Error converting date '2000-02-00': Invalid calendar date: 2000-02-00
+Error converting date '2000/02/00': Invalid date format. Expected YYYY-MM-DD: 2000/02/00
+Converted date: 01/02/2000
+Error converting date '2000/02/01': Invalid date format. Expected YYYY-MM-DD: 2000/02/01
+Converted date: 28/02/2000
+Error converting date '2000/02/28': Invalid date format. Expected YYYY-MM-DD: 2000/02/28
+Converted date: 29/02/2000
+Error converting date '2000/02/29': Invalid date format. Expected YYYY-MM-DD: 2000/02/29
+Error converting date '2000-02-30': Invalid calendar date: 2000-02-30
+Error converting date '2000/02/30': Invalid date format. Expected YYYY-MM-DD: 2000/02/30
+Error converting date '2000-02-31': Invalid calendar date: 2000-02-31
+Error converting date '2000/02/31': Invalid date format. Expected YYYY-MM-DD: 2000/02/31
+Error converting date '2000-02-32': Invalid calendar date: 2000-02-32
+Error converting date '2000/02/32': Invalid date format. Expected YYYY-MM-DD: 2000/02/32
+Error converting date '2000-04-00': Invalid calendar date: 2000-04-00
+Error converting date '2000/04/00': Invalid date format. Expected YYYY-MM-DD: 2000/04/00
+Converted date: 01/04/2000
+Error converting date '2000/04/01': Invalid date format. Expected YYYY-MM-DD: 2000/04/01
+Converted date: 28/04/2000
+Error converting date '2000/04/28': Invalid date format. Expected YYYY-MM-DD: 2000/04/28
+Converted date: 29/04/2000
+Error converting date '2000/04/29': Invalid date format. Expected YYYY-MM-DD: 2000/04/29
+Converted date: 30/04/2000
+Error converting date '2000/04/30': Invalid date format. Expected YYYY-MM-DD: 2000/04/30
+Error converting date '2000-04-31': Invalid calendar date: 2000-04-31
+Error converting date '2000/04/31': Invalid date format. Expected YYYY-MM-DD: 2000/04/31
+Error converting date '2000-04-32': Invalid calendar date: 2000-04-32
+Error converting date '2000/04/32': Invalid date format. Expected YYYY-MM-DD: 2000/04/32
+Error converting date '2000-12-00': Invalid calendar date: 2000-12-00
+Error converting date '2000/12/00': Invalid date format. Expected YYYY-MM-DD: 2000/12/00
+Converted date: 01/12/2000
+Error converting date '2000/12/01': Invalid date format. Expected YYYY-MM-DD: 2000/12/01
+Converted date: 28/12/2000
+Error converting date '2000/12/28': Invalid date format. Expected YYYY-MM-DD: 2000/12/28
+Converted date: 29/12/2000
+Error converting date '2000/12/29': Invalid date format. Expected YYYY-MM-DD: 2000/12/29
+Converted date: 30/12/2000
+Error converting date '2000/12/30': Invalid date format. Expected YYYY-MM-DD: 2000/12/30
+Converted date: 31/12/2000
+Error converting date '2000/12/31': Invalid date format. Expected YYYY-MM-DD: 2000/12/31
+Error converting date '2000-12-32': Invalid calendar date: 2000-12-32
+Error converting date '2000/12/32': Invalid date format. Expected YYYY-MM-DD: 2000/12/32
+Error converting date '2000-13-00': Invalid calendar date: 2000-13-00
+Error converting date '2000/13/00': Invalid date format. Expected YYYY-MM-DD: 2000/13/00
+Error converting date '2000-13-01': Invalid calendar date: 2000-13-01
+Error converting date '2000/13/01': Invalid date format. Expected YYYY-MM-DD: 2000/13/01
+Error converting date '2000-13-28': Invalid calendar date: 2000-13-28
+Error converting date '2000/13/28': Invalid date format. Expected YYYY-MM-DD: 2000/13/28
+Error converting date '2000-13-29': Invalid calendar date: 2000-13-29
+Error converting date '2000/13/29': Invalid date format. Expected YYYY-MM-DD: 2000/13/29
+Error converting date '2000-13-30': Invalid calendar date: 2000-13-30
+Error converting date '2000/13/30': Invalid date format. Expected YYYY-MM-DD: 2000/13/30
+Error converting date '2000-13-31': Invalid calendar date: 2000-13-31
+Error converting date '2000/13/31': Invalid date format. Expected YYYY-MM-DD: 2000/13/31
+Error converting date '2000-13-32': Invalid calendar date: 2000-13-32
+Error converting date '2000/13/32': Invalid date format. Expected YYYY-MM-DD: 2000/13/32
+Error converting date 'abcd-00-00': Invalid date format. Expected YYYY-MM-DD: abcd-00-00
+Error converting date 'abcd/00/00': Invalid date format. Expected YYYY-MM-DD: abcd/00/00
+Error converting date 'abcd-00-01': Invalid date format. Expected YYYY-MM-DD: abcd-00-01
+Error converting date 'abcd/00/01': Invalid date format. Expected YYYY-MM-DD: abcd/00/01
+Error converting date 'abcd-00-28': Invalid date format. Expected YYYY-MM-DD: abcd-00-28
+Error converting date 'abcd/00/28': Invalid date format. Expected YYYY-MM-DD: abcd/00/28
+Error converting date 'abcd-00-29': Invalid date format. Expected YYYY-MM-DD: abcd-00-29
+Error converting date 'abcd/00/29': Invalid date format. Expected YYYY-MM-DD: abcd/00/29
+Error converting date 'abcd-00-30': Invalid date format. Expected YYYY-MM-DD: abcd-00-30
+Error converting date 'abcd/00/30': Invalid date format. Expected YYYY-MM-DD: abcd/00/30
+Error converting date 'abcd-00-31': Invalid date format. Expected YYYY-MM-DD: abcd-00-31
+Error converting date 'abcd/00/31': Invalid date format. Expected YYYY-MM-DD: abcd/00/31
+Error converting date 'abcd-00-32': Invalid date format. Expected YYYY-MM-DD: abcd-00-32
+Error converting date 'abcd/00/32': Invalid date format. Expected YYYY-MM-DD: abcd/00/32
+Error converting date 'abcd-01-00': Invalid date format. Expected YYYY-MM-DD: abcd-01-00
+Error converting date 'abcd/01/00': Invalid date format. Expected YYYY-MM-DD: abcd/01/00
+Error converting date 'abcd-01-01': Invalid date format. Expected YYYY-MM-DD: abcd-01-01
+Error converting date 'abcd/01/01': Invalid date format. Expected YYYY-MM-DD: abcd/01/01
+Error converting date 'abcd-01-28': Invalid date format. Expected YYYY-MM-DD: abcd-01-28
+Error converting date 'abcd/01/28': Invalid date format. Expected YYYY-MM-DD: abcd/01/28
+Error converting date 'abcd-01-29': Invalid date format. Expected YYYY-MM-DD: abcd-01-29
+Error converting date 'abcd/01/29': Invalid date format. Expected YYYY-MM-DD: abcd/01/29
+Error converting date 'abcd-01-30': Invalid date format. Expected YYYY-MM-DD: abcd-01-30
+Error converting date 'abcd/01/30': Invalid date format. Expected YYYY-MM-DD: abcd/01/30
+Error converting date 'abcd-01-31': Invalid date format. Expected YYYY-MM-DD: abcd-01-31
+Error converting date 'abcd/01/31': Invalid date format. Expected YYYY-MM-DD: abcd/01/31
+Error converting date 'abcd-01-32': Invalid date format. Expected YYYY-MM-DD: abcd-01-32
+Error converting date 'abcd/01/32': Invalid date format. Expected YYYY-MM-DD: abcd/01/32
+Error converting date 'abcd-02-00': Invalid date format. Expected YYYY-MM-DD: abcd-02-00
+Error converting date 'abcd/02/00': Invalid date format. Expected YYYY-MM-DD: abcd/02/00
+Error converting date 'abcd-02-01': Invalid date format. Expected YYYY-MM-DD: abcd-02-01
+Error converting date 'abcd/02/01': Invalid date format. Expected YYYY-MM-DD: abcd/02/01
+Error converting date 'abcd-02-28': Invalid date format. Expected YYYY-MM-DD: abcd-02-28
+Error converting date 'abcd/02/28': Invalid date format. Expected YYYY-MM-DD: abcd/02/28
+Error converting date 'abcd-02-29': Invalid date format. Expected YYYY-MM-DD: abcd-02-29
+Error converting date 'abcd/02/29': Invalid date format. Expected YYYY-MM-DD: abcd/02/29
+Error converting date 'abcd-02-30': Invalid date format. Expected YYYY-MM-DD: abcd-02-30
+Error converting date 'abcd/02/30': Invalid date format. Expected YYYY-MM-DD: abcd/02/30
+Error converting date 'abcd-02-31': Invalid date format. Expected YYYY-MM-DD: abcd-02-31
+Error converting date 'abcd/02/31': Invalid date format. Expected YYYY-MM-DD: abcd/02/31
+Error converting date 'abcd-02-32': Invalid date format. Expected YYYY-MM-DD: abcd-02-32
+Error converting date 'abcd/02/32': Invalid date format. Expected YYYY-MM-DD: abcd/02/32
+Error converting date 'abcd-04-00': Invalid date format. Expected YYYY-MM-DD: abcd-04-00
+Error converting date 'abcd/04/00': Invalid date format. Expected YYYY-MM-DD: abcd/04/00
+Error converting date 'abcd-04-01': Invalid date format. Expected YYYY-MM-DD: abcd-04-01
+Error converting date 'abcd/04/01': Invalid date format. Expected YYYY-MM-DD: abcd/04/01
+Error converting date 'abcd-04-28': Invalid date format. Expected YYYY-MM-DD: abcd-04-28
+Error converting date 'abcd/04/28': Invalid date format. Expected YYYY-MM-DD: abcd/04/28
+Error converting date 'abcd-04-29': Invalid date format. Expected YYYY-MM-DD: abcd-04-29
+Error converting date 'abcd/04/29': Invalid date format. Expected YYYY-MM-DD: abcd/04/29
+Error converting date 'abcd-04-30': Invalid date format. Expected YYYY-MM-DD: abcd-04-30
+Error converting date 'abcd/04/30': Invalid date format. Expected YYYY-MM-DD: abcd/04/30
+Error converting date 'abcd-04-31': Invalid date format. Expected YYYY-MM-DD: abcd-04-31
+Error converting date 'abcd/04/31': Invalid date format. Expected YYYY-MM-DD: abcd/04/31
+Error converting date 'abcd-04-32': Invalid date format. Expected YYYY-MM-DD: abcd-04-32
+Error converting date 'abcd/04/32': Invalid date format. Expected YYYY-MM-DD: abcd/04/32
+Error converting date 'abcd-12-00': Invalid date format. Expected YYYY-MM-DD: abcd-12-00
+Error converting date 'abcd/12/00': Invalid date format. Expected YYYY-MM-DD: abcd/12/00
+Error converting date 'abcd-12-01': Invalid date format. Expected YYYY-MM-DD: abcd-12-01
+Error converting date 'abcd/12/01': Invalid date format. Expected YYYY-MM-DD: abcd/12/01
+Error converting date 'abcd-12-28': Invalid date format. Expected YYYY-MM-DD: abcd-12-28
+Error converting date 'abcd/12/28': Invalid date format. Expected YYYY-MM-DD: abcd/12/28
+Error converting date 'abcd-12-29': Invalid date format. Expected YYYY-MM-DD: abcd-12-29
+Error converting date 'abcd/12/29': Invalid date format. Expected YYYY-MM-DD: abcd/12/29
+Error converting date 'abcd-12-30': Invalid date format. Expected YYYY-MM-DD: abcd-12-30
+Error converting date 'abcd/12/30': Invalid date format. Expected YYYY-MM-DD: abcd/12/30
+Error converting date 'abcd-12-31': Invalid date format. Expected YYYY-MM-DD: abcd-12-31
+Error converting date 'abcd/12/31': Invalid date format. Expected YYYY-MM-DD: abcd/12/31
+Error converting date 'abcd-12-32': Invalid date format. Expected YYYY-MM-DD: abcd-12-32
+Error converting date 'abcd/12/32': Invalid date format. Expected YYYY-MM-DD: abcd/12/32
+Error converting date 'abcd-13-00': Invalid date format. Expected YYYY-MM-DD: abcd-13-00
+Error converting date 'abcd/13/00': Invalid date format. Expected YYYY-MM-DD: abcd/13/00
+Error converting date 'abcd-13-01': Invalid date format. Expected YYYY-MM-DD: abcd-13-01
+Error converting date 'abcd/13/01': Invalid date format. Expected YYYY-MM-DD: abcd/13/01
+Error converting date 'abcd-13-28': Invalid date format. Expected YYYY-MM-DD: abcd-13-28
+Error converting date 'abcd/13/28': Invalid date format. Expected YYYY-MM-DD: abcd/13/28
+Error converting date 'abcd-13-29': Invalid date format. Expected YYYY-MM-DD: abcd-13-29
+Error converting date 'abcd/13/29': Invalid date format. Expected YYYY-MM-DD: abcd/13/29
+Error converting date 'abcd-13-30': Invalid date format. Expected YYYY-MM-DD: abcd-13-30
+Error converting date 'abcd/13/30': Invalid date format. Expected YYYY-MM-DD: abcd/13/30
+Error converting date 'abcd-13-31': Invalid date format. Expected YYYY-MM-DD: abcd-13-31
+Error converting date 'abcd/13/31': Invalid date format. Expected YYYY-MM-DD: abcd/13/31
+Error converting date 'abcd-13-32': Invalid date format. Expected YYYY-MM-DD: abcd-13-32
+Error converting date 'abcd/13/32': Invalid date format. Expected YYYY-MM-DD: abcd/13/32
+
+--- Quad ECC ---
+[-2, -4, -3]
+[0, 0, 0]
+[2, 4, 2]
+
+--- Date ECC ---
+[2023, 00, 00, -]
+[2024, 01, 01, /]
+[1900, 02, 28, -]
+[2000, 04, 29, /]
+[abcd, 12, 30, -]
+[2023, 13, 31, /]
+[2024, 00, 32, -]
+
+--- Quad PWC ---
+[-2, -4, -3]
+[-2, 0, 0]
+[-2, 4, 2]
+[0, -4, 0]
+[0, 0, -3]
+[2, -4, 2]
+[2, 4, -3]
+[0, 0, 2]
+[0, 4, 0]
+[2, 0, 0]
+
+--- Date PWC ---
+[2023, 00, 00, -]
+[2023, 01, 01, /]
+[2024, 00, 28, /]
+[2024, 01, 29, -]
+[1900, 02, 00, /]
+[1900, 04, 01, -]
+[2000, 02, 28, -]
+[2000, 04, 29, /]
+[abcd, 12, 30, -]
+[abcd, 13, 31, /]
+[2023, 12, 32, /]
+[2024, 13, 32, -]
+[2023, 02, 30, /]
+[2023, 04, 31, -]
+[2023, 13, 28, -]
+[2024, 02, 01, -]
+[2024, 04, 00, -]
+[2024, 12, 31, -]
+[1900, 00, 29, -]
+[1900, 01, 28, -]
+[1900, 13, 30, -]
+[2000, 00, 01, -]
+[2000, 01, 00, -]
+[abcd, 00, 32, -]
+[abcd, 02, 29, -]
+[abcd, 04, 28, -]
+[2023, 12, 29, -]
+[2024, 00, 30, -]
+[1900, 00, 31, -]
+[1900, 01, 32, -]
+[1900, 12, 00, -]
+[2000, 01, 30, -]
+[2000, 01, 31, -]
+[2000, 02, 32, -]
+[2000, 12, 01, -]
+[2000, 13, 00, -]
+[abcd, 01, 00, -]
+[abcd, 13, 01, -]
+[2023, 02, 31, -]
+[2023, 04, 30, -]
+[2023, 04, 32, -]
+[2023, 12, 28, -]
+[2023, 13, 29, -]
+
+--- Quad BCC ---
+[2, 4, -3]
+[-2, 4, -3]
+[0, 4, -3]
+[2, -4, -3]
+[2, 0, -3]
+[2, 4, 0]
+[2, 4, 2]
+
+--- Date BCC ---
+[2023, 04, 30, -]
+[2024, 04, 30, -]
+[1900, 04, 30, -]
+[2000, 04, 30, -]
+[abcd, 04, 30, -]
+[2023, 00, 30, -]
+[2023, 01, 30, -]
+[2023, 02, 30, -]
+[2023, 12, 30, -]
+[2023, 13, 30, -]
+[2023, 04, 00, -]
+[2023, 04, 01, -]
+[2023, 04, 28, -]
+[2023, 04, 29, -]
+[2023, 04, 31, -]
+[2023, 04, 32, -]
+[2023, 04, 30, /]
+
+--- Quad tWise ---
+[-2, -4, -3]
+[-2, -4, 0]
+[-2, -4, 2]
+[-2, 0, -3]
+[-2, 0, 0]
+[-2, 0, 2]
+[-2, 4, -3]
+[-2, 4, 0]
+[-2, 4, 2]
+[0, -4, -3]
+[0, -4, 0]
+[0, -4, 2]
+[0, 0, -3]
+[0, 0, 0]
+[0, 0, 2]
+[0, 4, -3]
+[0, 4, 0]
+[0, 4, 2]
+[2, -4, -3]
+[2, -4, 0]
+[2, -4, 2]
+[2, 0, -3]
+[2, 0, 0]
+[2, 0, 2]
+[2, 4, -3]
+[2, 4, 0]
+[2, 4, 2]
+
+--- Date tWise ---
+ACoC: 420
+t=2 (PWC): 43
+t=3 (3-way): 210
+t=4 (4-way): 420
+Quadratic Test Frames (10):
+TF1: [a == 0, b == 0, c == 0]
+TF2: [a == 0, b == 0, c != 0]
+TF3: [a == 0, b != 0, c == 0]
+TF4: [a == 0, b != 0, c != 0]
+TF5: [a > 0, Delta > 0]
+TF6: [a > 0, Delta == 0]
+TF7: [a > 0, Delta < 0]
+TF8: [a < 0, Delta > 0]
+TF9: [a < 0, Delta == 0]
+TF10: [a < 0, Delta < 0]
+
+Date Test Frames (22):
+TF1: [null]
+TF2: [Empty string]
+TF3: [Invalid format]
+TF4: [Valid format (YYYY-MM-DD), Invalid month (< 01 or > 12)]
+TF5: [Valid format (YYYY-MM-DD), 31-day month, Day < 01]
+TF6: [Valid format (YYYY-MM-DD), 31-day month, Day > 31]
+TF7: [Valid format (YYYY-MM-DD), 31-day month, 01 <= Day <= 28]
+TF8: [Valid format (YYYY-MM-DD), 31-day month, Day == 29]
+TF9: [Valid format (YYYY-MM-DD), 31-day month, Day == 30]
+TF10: [Valid format (YYYY-MM-DD), 31-day month, Day == 31]
+TF11: [Valid format (YYYY-MM-DD), 30-day month, 01 <= Day <= 28]
+TF12: [Valid format (YYYY-MM-DD), 30-day month, Day == 29]
+TF13: [Valid format (YYYY-MM-DD), 30-day month, Day == 30]
+TF14: [Valid format (YYYY-MM-DD), 30-day month, Day == 31]
+TF15: [Valid format (YYYY-MM-DD), February, Leap year, 01 <= Day <= 28]
+TF16: [Valid format (YYYY-MM-DD), February, Leap year, Day == 29]
+TF17: [Valid format (YYYY-MM-DD), February, Leap year, Day == 30]
+TF18: [Valid format (YYYY-MM-DD), February, Leap year, Day == 31]
+TF19: [Valid format (YYYY-MM-DD), February, Non-leap year, 01 <= Day <= 28]
+TF20: [Valid format (YYYY-MM-DD), February, Non-leap year, Day == 29]
+TF21: [Valid format (YYYY-MM-DD), February, Non-leap year, Day == 30]
+TF22: [Valid format (YYYY-MM-DD), February, Non-leap year, Day == 31]

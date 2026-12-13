@@ -11,6 +11,7 @@ reports collected during the test suite improvement process.
 |---|---|---|
 | Quadratic Combinatorial V1 | [JaCoCo](jacoco/quadratic-combinatorial-v1/) | [PIT](pit/quadratic-combinatorial-v1/) |
 | Quadratic Metamorphic V1 | [JaCoCo](jacoco/quadratic-metamorphic-v1/) | [PIT](pit/quadratic-metamorphic-v1/) |
+| Previous final version (final-v1) | [JaCoCo](final-v1/jacoco/) | [PIT](final-v1/pit/) |
 
 These measurements document selected intermediate stages
 between the baseline and final test suite versions.
